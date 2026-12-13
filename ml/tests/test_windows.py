@@ -3,6 +3,21 @@ import numpy as np
 from ml.rhythm.windows import bpm_1hz, extract_bpm_windows, extract_rr_windows
 
 
+def test_af_rhythm_overrides_normal_beat_symbols():
+    times = list(np.arange(0, 20, 0.8))
+    symbols = ["N"] * len(times)
+    rhythms = ["AFIB"] * len(times)
+    windows = extract_rr_windows(times, symbols, window=4, stride=4, rhythms=rhythms, record_id="af")
+    assert windows
+    assert all(item["kind"] == "af" and item["normal"] is False for item in windows)
+
+
+def test_stride_does_not_overlap_when_record_is_long():
+    from ml.rhythm.windows import stride_for
+
+    assert stride_for(100_000, 24, target=160) >= 24
+
+
 def test_rr_windows_label_normal_and_ventricular():
     times = [0.0, 1.0, 2.0, 3.0, 4.0]
     symbols = ["N", "N", "N", "V", "N"]

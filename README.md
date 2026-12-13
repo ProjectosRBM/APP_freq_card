@@ -67,25 +67,32 @@ Entrenado solo con latidos normales del train oficial (234 ajuste, 58 validació
 
 AUROC normal contra el resto: **0.983**. El bug de los notebooks evaluaba la clase 5 con las predicciones de la clase 3 y habría informado **95.3 %** en lugar de 90.9 %. El train oficial tiene pocos latidos normales; el número no es un desempeño clínico. TFLite coincide con Keras (delta máxima ~3e-7).
 
-### Ritmo, MIT-BIH Arrhythmia (anotaciones; sin descargar la onda)
+### Ritmo (licencia ODC-By; sujetos separados)
 
-Ventanas de 24 intervalos RR y, por separado, 30 segundos de lpm instantáneo a 1 Hz. Partición por registro. Normal = símbolos N/L/R. El resto de latidos marca la ventana como anómala. 0 descargas fallidas.
+El modelo anterior solo veía MIT-BIH, con ventanas solapadas. El publicado ahora se entrena **solo** con ritmo sinusal de nsr2db (38 sujetos). El umbral sale de otros 8 sujetos de nsr2db. La prueba titular junta el sinusal apartado (8 de nsr2db + los 18 de nsrdb) contra fibrilación de afdb y ltafdb. Esas bases no entran al entrenamiento. Detalle y citas: [docs/datasets.md](docs/datasets.md).
 
-| Modelo | Train / val / test normal / test anómalo | AUROC | Sensibilidad (media+2σ) | Especificidad |
-| --- | --- | ---: | ---: | ---: |
-| RR (1088 parámetros) | 1406 / 342 / 499 / 2368 | 0.923 | 42.5 % | 99.6 % |
-| lpm (mismo tamaño de red, ventana 30) | 924 / 259 / 286 / 1093 | 0.982 | 90.8 % | 93.7 % |
+| | Antes (solo MIT-BIH, ventanas solapadas) | Ahora (prueba externa de FA) |
+| --- | --- | --- |
+| RR, AUROC | 0.923 | 0.875 |
+| RR, sensibilidad / especificidad (media+2σ) | 42.5 % / 99.6 % | 83.5 % / 75.1 % |
+| lpm, AUROC | 0.982 | 0.963 |
+| lpm, sensibilidad / especificidad (media+2σ) | 90.8 % / 93.7 % | 42.6 % / 97.7 % |
 
-El umbral conservador del modelo RR deja pasar muchas ventanas anómalas: prioriza no alarmar. Las reglas de lpm alto/bajo y de RMSSD cubren los extremos que el usuario configura. Las ventanas se solapan dentro de un registro, así que no son pacientes independientes. El escalador de lpm se ajustó al rango normal de MIT-BIH (aprox. 49–91 lpm); fuera de ese rango el valor se satura y manda el límite manual.
+No es el mismo examen: antes la “anomalía” era ectopia dentro de MIT-BIH; ahora es fibrilación de otras bases. Con el modelo nuevo, en la prueba externa:
 
-Un sensor BLE suele mandar un lpm suavizado una vez por segundo, no el lpm latido a latido del entrenamiento. Esa diferencia está dicha en `ml/reports/rhythm_metrics.json`.
+- Fibrilación, modelo RR: afdb sensibilidad 82 % (23 de 25 sujetos) y AUROC 0.87; ltafdb 84 % (70 de 77) y AUROC 0.88.
+- Ectopia en MIT-BIH, modelo RR: sensibilidad 73 %, AUROC 0.81.
+- Bradicardia (lpm medio &lt; 50): el modelo RR la marca (sensibilidad 100 % en los tramos que hay). La taquicardia regular casi no: el autoencoder reconstruye un RR rápido si es estable. Eso lo cubren los límites de lpm de la app, no el modelo.
+- Insuficiencia cardíaca (chf2db), ritmo que parece sinusal: sensibilidad cerca del 6 % y AUROC por debajo de 0.5. El modelo **no** distingue ese patrón. Está dicho en el informe.
+
+La especificidad del modelo RR en nsrdb (18 sujetos que nunca vio) es 73 %. La del modelo de lpm, en la misma base, es 98.5 %. Un sensor BLE suele mandar un lpm suavizado una vez por segundo; el entrenamiento usa el lpm latido a latido. Informe: `ml/reports/rhythm_metrics.json`. El modelo viejo quedó archivado en `ml/reports/rhythm_metrics_mitdb_only.json`.
 
 ## Cómo entrenar
 
 ```bash
 python3 -m pip install -r ml/requirements.txt
 python3 -m ml.ecg.train_ecg
-python3 -m ml.rhythm.train_rhythm          # PhysioNet; si falla, usa series sintéticas y lo dice en el JSON
+python3 -m ml.rhythm.train_rhythm          # PhysioNet ODC-By; si falla, usa series sintéticas y lo dice en el JSON
 python3 -m pytest
 ```
 

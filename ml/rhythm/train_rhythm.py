@@ -32,9 +32,9 @@ from ml.common.autoencoder import (
     reconstruction_mae,
 )
 from ml.common.metrics import confusion, safe_auroc
-from ml.rhythm.physionet_data import load_mitdb
+from ml.rhythm.open_records import load_open_records
 from ml.rhythm.synthetic import synthetic_records
-from ml.rhythm.windows import extract_bpm_windows, extract_rr_windows
+from ml.rhythm.windows import extract_bpm_windows, extract_rr_windows, stride_for
 
 RR_WINDOW = 24
 BPM_WINDOW = 30
@@ -58,32 +58,57 @@ def _stack(windows: list[dict]) -> tuple[np.ndarray, np.ndarray, list[str]]:
     return values, normal, records
 
 
-def _collect(records: list[dict], kind: str, stride: int) -> dict[str, list[dict]]:
+def _windows_for(record: dict, kind: str) -> list[dict]:
+    times = record["beat_times"]
+    if kind == "rr":
+        stride = stride_for(max(0, len(times) - 1), RR_WINDOW)
+        windows = extract_rr_windows(
+            times,
+            record["symbols"],
+            window=RR_WINDOW,
+            stride=stride,
+            record_id=record["record_id"],
+            rhythms=record.get("rhythms"),
+        )
+    else:
+        duration = float(times[-1] - times[0]) if len(times) else 0.0
+        stride = stride_for(int(duration), BPM_WINDOW)
+        windows = extract_bpm_windows(
+            times,
+            record["symbols"],
+            window=BPM_WINDOW,
+            stride=stride,
+            record_id=record["record_id"],
+            rhythms=record.get("rhythms"),
+        )
+    for window in windows:
+        if record.get("dataset") == "chf2db" and window["kind"] == "normal":
+            window["kind"] = "chf"
+            window["normal"] = False
+        window["dataset"] = record.get("dataset", "")
+        window["subject"] = record.get("subject", record["record_id"])
+        window["split"] = record.get("split", "")
+    return windows
+
+
+def _collect_open(records: list[dict], kind: str) -> tuple[dict[str, list[dict]], dict[str, list[dict]]]:
+    """Train/val come only from nsr2db. Headline test is held-out sinus versus AF."""
     buckets = {name: [] for name in ("train", "val", "test_normal", "test_anomaly")}
+    groups: dict[str, list[dict]] = {}
     for record in records:
-        if kind == "rr":
-            windows = extract_rr_windows(
-                record["beat_times"],
-                record["symbols"],
-                window=RR_WINDOW,
-                stride=stride,
-                record_id=record["record_id"],
-            )
-        else:
-            windows = extract_bpm_windows(
-                record["beat_times"],
-                record["symbols"],
-                window=BPM_WINDOW,
-                stride=max(stride, 15) if kind == "bpm" else stride,
-                record_id=record["record_id"],
-            )
-        for window in windows:
-            split = record["split"]
-            if split in ("train", "val", "test_normal") and window["normal"]:
-                buckets[split].append(window)
-            elif split == "test_anomaly" and not window["normal"]:
+        for window in _windows_for(record, kind):
+            groups.setdefault(f"{window['dataset']}|{window['kind']}", []).append(window)
+            if window["split"] == "train" and window["kind"] == "normal":
+                buckets["train"].append(window)
+            elif window["split"] == "val" and window["kind"] == "normal":
+                buckets["val"].append(window)
+            elif window["dataset"] == "nsr2db" and window["split"] == "internal_test" and window["kind"] == "normal":
+                buckets["test_normal"].append(window)
+            elif window["dataset"] == "nsrdb" and window["kind"] == "normal":
+                buckets["test_normal"].append(window)
+            elif window["kind"] == "af" and window["dataset"] in {"afdb", "ltafdb"}:
                 buckets["test_anomaly"].append(window)
-    return buckets
+    return buckets, groups
 
 
 def _subsample(windows: list[dict], cap: int, rng: np.random.Generator) -> list[dict]:
@@ -105,6 +130,44 @@ def _scale(values: np.ndarray, lo: float, hi: float) -> np.ndarray:
     return np.clip((values - lo) / (hi - lo), 0.0, 1.0)
 
 
+def _group_report(groups: dict[str, list[dict]], score_fn, threshold: float, normal_scores: np.ndarray) -> dict:
+    report = {}
+    for key, windows in sorted(groups.items()):
+        values, _, records = _stack(windows)
+        scores = score_fn(values)
+        dataset, kind = key.split("|", 1)
+        is_normal_group = kind == "normal"
+        entry = {
+            "dataset": dataset,
+            "kind": kind,
+            "n_windows": int(len(scores)),
+            "n_subjects": len(set(windows[i]["subject"] for i in range(len(windows)))) if windows else 0,
+            "mean_score": float(scores.mean()) if len(scores) else None,
+        }
+        if len(scores) == 0:
+            report[key] = entry
+            continue
+        if is_normal_group:
+            entry["specificity"] = float(np.mean(scores <= threshold))
+        else:
+            entry["sensitivity"] = float(np.mean(scores > threshold))
+            if len(normal_scores):
+                y = np.concatenate(
+                    [np.zeros(len(normal_scores), dtype=bool), np.ones(len(scores), dtype=bool)]
+                )
+                both = np.concatenate([normal_scores, scores])
+                entry["auroc_vs_heldout_normals"] = safe_auroc(y, both)
+        # A subject is flagged when the mean of that subject's windows crosses the threshold.
+        by_subject: dict[str, list[float]] = {}
+        for window, score in zip(windows, scores):
+            by_subject.setdefault(window["subject"], []).append(float(score))
+        means = [float(np.mean(vals)) for vals in by_subject.values()]
+        entry["subjects_mean_above_threshold"] = int(sum(value > threshold for value in means))
+        entry["n_subjects_scored"] = len(means)
+        report[key] = entry
+    return report
+
+
 def _train_one(
     name: str,
     buckets: dict[str, list[dict]],
@@ -113,12 +176,13 @@ def _train_one(
     out_dir: Path,
     data_source: str,
     data_note: str,
+    extra_groups: dict[str, list[dict]] | None = None,
 ) -> dict:
     import tensorflow as tf
 
     rng = np.random.default_rng(SEED)
-    train_w = _subsample(buckets["train"], 4000, rng)
-    val_w = _subsample(buckets["val"], 1000, rng)
+    train_w = _subsample(buckets["train"], 8000, rng)
+    val_w = _subsample(buckets["val"], 2000, rng)
     test_n = buckets["test_normal"]
     test_a = buckets["test_anomaly"]
     x_train, _, _ = _stack(train_w)
@@ -243,12 +307,31 @@ def _train_one(
         "operating_points": metrics_at,
         "records": _by_record(rec_n, score_n, "normal") + _by_record(rec_a, score_a, "anomaly"),
         "tflite_max_abs_delta": delta,
+        "groups": _group_report(extra_groups or {}, _scores, thr_2, score_n),
         "window_dependence": (
-            "Windows overlap inside a record, so window-level sensitivity is not "
-            "a count of independent patients. Per-record fractions are included."
+            "Windows do not overlap inside a recording (stride is at least the "
+            "window). Subject-level means are reported alongside window scores."
         ),
     }
     return {"report": report, "files": [json_path, tflite_path]}
+
+
+def _collect_legacy_synthetic(records: list[dict], bpm: bool = False) -> dict[str, list[dict]]:
+    buckets = {name: [] for name in ("train", "val", "test_normal", "test_anomaly")}
+    kind = "bpm" if bpm else "rr"
+    for record in records:
+        packed = {
+            **record,
+            "dataset": record.get("dataset", "synthetic"),
+            "subject": record.get("subject", record["record_id"]),
+        }
+        for window in _windows_for(packed, kind):
+            split = record["split"]
+            if split in ("train", "val", "test_normal") and window["kind"] == "normal":
+                buckets[split].append(window)
+            elif split == "test_anomaly" and window["kind"] != "normal":
+                buckets["test_anomaly"].append(window)
+    return buckets
 
 
 def _enough(buckets: dict[str, list[dict]]) -> bool:
@@ -269,39 +352,62 @@ def train(root: Path | None = None, source: str = "auto", out_dir: Path | None =
     used = source
     note = ""
     records: list[dict] = []
+    split_summary: dict = {}
+    before = None
+    previous_path = report_dir / "rhythm_metrics.json"
+    if previous_path.exists():
+        import json
+
+        previous = json.loads(previous_path.read_text(encoding="utf-8"))
+        if previous.get("data_source") == "physionet_mitdb":
+            dump_json(report_dir / "rhythm_metrics_mitdb_only.json", previous, pretty=True)
+            before = {
+                "data_source": previous["data_source"],
+                "note": "Previous model trained and tested inside MIT-BIH only. Windows overlapped.",
+                "rr_auroc": previous["rhythm_rr"].get("auroc"),
+                "rr_sensitivity_mean_plus_2std": previous["rhythm_rr"]["operating_points"]["mean_plus_2std"].get("sensitivity"),
+                "rr_specificity_mean_plus_2std": previous["rhythm_rr"]["operating_points"]["mean_plus_2std"].get("specificity"),
+                "bpm_auroc": previous["rhythm_bpm"].get("auroc"),
+                "bpm_sensitivity_mean_plus_2std": previous["rhythm_bpm"]["operating_points"]["mean_plus_2std"].get("sensitivity"),
+                "bpm_specificity_mean_plus_2std": previous["rhythm_bpm"]["operating_points"]["mean_plus_2std"].get("specificity"),
+            }
     if source in ("auto", "physionet"):
         try:
-            records, failures = load_mitdb()
-            probe = _collect(records, "rr", stride=12)
-            if not _enough(probe):
+            records, failures, split_summary = load_open_records()
+            rr_buckets, open_groups_rr = _collect_open(records, "rr")
+            if not _enough(rr_buckets):
                 raise RuntimeError(
-                    "too few MIT-BIH windows: "
-                    + ", ".join(f"{key}={len(value)}" for key, value in probe.items())
+                    "too few open-corpus windows: "
+                    + ", ".join(f"{key}={len(value)}" for key, value in rr_buckets.items())
                 )
-            used = "physionet_mitdb"
+            used = "physionet_odc_by_rr"
             note = (
-                "RR and 1 Hz BPM windows from MIT-BIH Arrhythmia Database annotations. "
-                "Normal windows are N/L/R only. Anomaly windows contain other beat labels. "
+                "Normal sinus windows for training and the validation threshold come only from "
+                "nsr2db, split by subject. nsrdb is an external normal test. afdb and ltafdb are "
+                "external AF tests. chf2db is an external CHF test. mitdb is an external ectopy test. "
+                "No subject is in more than one split. All of these PhysioNet sets are ODC-By 1.0. "
                 f"Failed records: {len(failures)}."
             )
         except Exception as exc:
             if source == "physionet":
                 raise
-            failures.append({"record": "*", "split": "*", "error": str(exc)})
+            failures.append({"dataset": "*", "record": "*", "error": str(exc)})
             records = []
-    if not records:
-        records = synthetic_records(SEED)
-        used = "synthetic_fallback"
-        note = (
-            "PhysioNet was unavailable or too small, so the exported model was trained on "
-            "synthetic RR series (sinus with respiratory variation, ectopy, irregular AF-like). "
-            "Metrics are not clinical performance. "
-            f"Trigger: {failures[-1]['error'] if failures else 'source=synthetic'}."
-        )
-
-    stride = 12 if used == "physionet_mitdb" else 24
-    rr_buckets = _collect(records, "rr", stride=stride)
-    bpm_buckets = _collect(records, "bpm", stride=stride)
+    open_groups_bpm: dict = {}
+    if used == "physionet_odc_by_rr":
+        bpm_buckets, open_groups_bpm = _collect_open(records, "bpm")
+    else:
+        open_groups_rr = {}
+        if not records:
+            records = synthetic_records(SEED)
+            used = "synthetic_fallback"
+            note = (
+                "PhysioNet was unavailable or too small, so the exported model was trained on "
+                "synthetic RR series. Metrics are not clinical performance. "
+                f"Trigger: {failures[-1]['error'] if failures else 'source=synthetic'}."
+            )
+        rr_buckets = _collect_legacy_synthetic(records)
+        bpm_buckets = _collect_legacy_synthetic(records, bpm=True)
     if not _enough(rr_buckets) or not _enough(bpm_buckets):
         raise RuntimeError(
             f"windows still too small after {used}: rr={ {k: len(v) for k, v in rr_buckets.items()} } "
@@ -316,6 +422,7 @@ def train(root: Path | None = None, source: str = "auto", out_dir: Path | None =
         out_dir,
         used,
         note,
+        extra_groups=open_groups_rr,
     )
     bpm = _train_one(
         "rhythm_bpm",
@@ -325,10 +432,13 @@ def train(root: Path | None = None, source: str = "auto", out_dir: Path | None =
         out_dir,
         used,
         note,
+        extra_groups=open_groups_bpm,
     )
     report = {
         "data_source": used,
         "data_note": note,
+        "nsr2db_subject_split": split_summary,
+        "before_mitdb_only_model": before,
         "failures": failures,
         "rr_window_counts": {key: len(value) for key, value in rr_buckets.items()},
         "bpm_window_counts": {key: len(value) for key, value in bpm_buckets.items()},
@@ -336,8 +446,9 @@ def train(root: Path | None = None, source: str = "auto", out_dir: Path | None =
         "rhythm_bpm": bpm["report"],
         "limitations": [
             "BLE devices often report a smoothed BPM once per second, while training BPM is instantaneous heart rate held at 1 Hz.",
-            "Overlapping windows from the same recording are not independent samples.",
+            "Windows inside one recording do not overlap, but they are still repeated measures from the same person.",
             "The model is a wellness screen, not a detector of a named arrhythmia.",
+            "CHF sinus windows can look like healthy sinus; low sensitivity there is reported as-is.",
         ],
     }
     dump_json(report_dir / "rhythm_metrics.json", report, pretty=True)

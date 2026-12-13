@@ -1,336 +1,2626 @@
 {
-  "data_source": "physionet_mitdb",
-  "data_note": "RR and 1 Hz BPM windows from MIT-BIH Arrhythmia Database annotations. Normal windows are N/L/R only. Anomaly windows contain other beat labels. Failed records: 0.",
+  "data_source": "physionet_odc_by_rr",
+  "data_note": "Normal sinus windows for training and the validation threshold come only from nsr2db, split by subject. nsrdb is an external normal test. afdb and ltafdb are external AF tests. chf2db is an external CHF test. mitdb is an external ectopy test. No subject is in more than one split. All of these PhysioNet sets are ODC-By 1.0. Failed records: 0.",
+  "nsr2db_subject_split": {
+    "train": [
+      "nsr001",
+      "nsr002",
+      "nsr004",
+      "nsr005",
+      "nsr006",
+      "nsr007",
+      "nsr009",
+      "nsr010",
+      "nsr012",
+      "nsr013",
+      "nsr015",
+      "nsr016",
+      "nsr017",
+      "nsr018",
+      "nsr020",
+      "nsr021",
+      "nsr022",
+      "nsr023",
+      "nsr024",
+      "nsr026",
+      "nsr028",
+      "nsr029",
+      "nsr031",
+      "nsr032",
+      "nsr033",
+      "nsr034",
+      "nsr035",
+      "nsr039",
+      "nsr042",
+      "nsr043",
+      "nsr044",
+      "nsr046",
+      "nsr047",
+      "nsr048",
+      "nsr049",
+      "nsr050",
+      "nsr053",
+      "nsr054"
+    ],
+    "val": [
+      "nsr003",
+      "nsr008",
+      "nsr011",
+      "nsr027",
+      "nsr037",
+      "nsr040",
+      "nsr041",
+      "nsr045"
+    ],
+    "internal_test": [
+      "nsr014",
+      "nsr019",
+      "nsr025",
+      "nsr030",
+      "nsr036",
+      "nsr038",
+      "nsr051",
+      "nsr052"
+    ],
+    "seed": 23,
+    "rule": "one nsr2db recording per subject; 15% val, 15% internal test, rest train"
+  },
+  "before_mitdb_only_model": {
+    "data_source": "physionet_mitdb",
+    "note": "Previous model trained and tested inside MIT-BIH only. Windows overlapped.",
+    "rr_auroc": 0.923027643124086,
+    "rr_sensitivity_mean_plus_2std": 0.4248310810810811,
+    "rr_specificity_mean_plus_2std": 0.9959919839679359,
+    "bpm_auroc": 0.9820664239694432,
+    "bpm_sensitivity_mean_plus_2std": 0.9075937785910339,
+    "bpm_specificity_mean_plus_2std": 0.9370629370629371
+  },
   "failures": [],
   "rr_window_counts": {
-    "train": 1406,
-    "val": 342,
-    "test_normal": 499,
-    "test_anomaly": 2368
+    "train": 4971,
+    "val": 1146,
+    "test_normal": 3645,
+    "test_anomaly": 9077
   },
   "bpm_window_counts": {
-    "train": 924,
-    "val": 259,
-    "test_normal": 286,
-    "test_anomaly": 1093
+    "train": 5097,
+    "val": 1170,
+    "test_normal": 3787,
+    "test_anomaly": 7412
   },
   "rhythm_rr": {
     "model": "rhythm_rr",
-    "data_source": "physionet_mitdb",
+    "data_source": "physionet_odc_by_rr",
     "params": 1088,
     "epochs_ran": 40,
-    "n_train": 1406,
-    "n_val": 342,
-    "n_test_normal": 499,
-    "n_test_anomaly": 2368,
+    "n_train": 4971,
+    "n_val": 1146,
+    "n_test_normal": 3645,
+    "n_test_anomaly": 9077,
     "scaler": {
-      "min": 0.650000000000091,
-      "max": 1.2194444444444343
+      "min": 0.59375,
+      "max": 1.1796875
     },
-    "threshold_deployed_mean_plus_2std": 0.1440964014257527,
-    "threshold_mean_plus_1std": 0.10040835391661854,
-    "val_mae_mean": 0.05672030640748439,
-    "val_mae_std": 0.043688047509134145,
-    "auroc": 0.923027643124086,
+    "threshold_deployed_mean_plus_2std": 0.05281206073103926,
+    "threshold_mean_plus_1std": 0.039180580901017725,
+    "val_mae_mean": 0.02554910107099619,
+    "val_mae_std": 0.013631479830021534,
+    "auroc": 0.8749075770428069,
     "operating_points": {
       "mean_plus_1std": {
-        "tp": 1416,
-        "tn": 492,
-        "fp": 7,
-        "fn": 952,
-        "sensitivity": 0.597972972972973,
-        "specificity": 0.9859719438877755,
-        "precision": 0.9950808151791989,
-        "threshold": 0.10040835391661854
+        "tp": 7960,
+        "tn": 2116,
+        "fp": 1529,
+        "fn": 1117,
+        "sensitivity": 0.8769417208328742,
+        "specificity": 0.5805212620027435,
+        "precision": 0.8388660554326062,
+        "threshold": 0.039180580901017725
       },
       "mean_plus_2std": {
-        "tp": 1006,
-        "tn": 497,
-        "fp": 2,
-        "fn": 1362,
-        "sensitivity": 0.4248310810810811,
-        "specificity": 0.9959919839679359,
-        "precision": 0.998015873015873,
-        "threshold": 0.1440964014257527
+        "tp": 7576,
+        "tn": 2736,
+        "fp": 909,
+        "fn": 1501,
+        "sensitivity": 0.8346369946017407,
+        "specificity": 0.7506172839506173,
+        "precision": 0.8928697701826753,
+        "threshold": 0.05281206073103926
       }
     },
     "records": [
       {
-        "record": "mitdb-220",
+        "record": "nsr2db-nsr014",
         "role": "normal",
-        "n": 100,
-        "mean_score": 0.029426111867321348,
+        "n": 136,
+        "mean_score": 0.055411265387460044,
+        "fraction_above_deployed_threshold": 0.3897058823529412
+      },
+      {
+        "record": "nsr2db-nsr019",
+        "role": "normal",
+        "n": 123,
+        "mean_score": 0.017164125130116406,
         "fraction_above_deployed_threshold": 0.0
       },
       {
-        "record": "mitdb-230",
+        "record": "nsr2db-nsr025",
         "role": "normal",
-        "n": 184,
-        "mean_score": 0.057515247126124526,
-        "fraction_above_deployed_threshold": 0.010869565217391304
-      },
-      {
-        "record": "mitdb-234",
-        "role": "normal",
-        "n": 215,
-        "mean_score": 0.02445042823640489,
-        "fraction_above_deployed_threshold": 0.0
-      },
-      {
-        "record": "mitdb-106",
-        "role": "anomaly",
         "n": 105,
-        "mean_score": 0.35556139601361586,
-        "fraction_above_deployed_threshold": 0.9333333333333333
+        "mean_score": 0.044092352653966924,
+        "fraction_above_deployed_threshold": 0.21904761904761905
       },
       {
-        "record": "mitdb-119",
-        "role": "anomaly",
+        "record": "nsr2db-nsr030",
+        "role": "normal",
+        "n": 140,
+        "mean_score": 0.018169691478737468,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "nsr2db-nsr036",
+        "role": "normal",
+        "n": 135,
+        "mean_score": 0.03127340256680309,
+        "fraction_above_deployed_threshold": 0.18518518518518517
+      },
+      {
+        "record": "nsr2db-nsr038",
+        "role": "normal",
+        "n": 131,
+        "mean_score": 0.031006599632403833,
+        "fraction_above_deployed_threshold": 0.0916030534351145
+      },
+      {
+        "record": "nsr2db-nsr051",
+        "role": "normal",
+        "n": 138,
+        "mean_score": 0.057177258463277994,
+        "fraction_above_deployed_threshold": 0.5652173913043478
+      },
+      {
+        "record": "nsr2db-nsr052",
+        "role": "normal",
+        "n": 114,
+        "mean_score": 0.028993904948721096,
+        "fraction_above_deployed_threshold": 0.06140350877192982
+      },
+      {
+        "record": "nsrdb-16265",
+        "role": "normal",
+        "n": 145,
+        "mean_score": 0.05407322410227538,
+        "fraction_above_deployed_threshold": 0.46206896551724136
+      },
+      {
+        "record": "nsrdb-16272",
+        "role": "normal",
+        "n": 141,
+        "mean_score": 0.032826115701918575,
+        "fraction_above_deployed_threshold": 0.10638297872340426
+      },
+      {
+        "record": "nsrdb-16273",
+        "role": "normal",
+        "n": 155,
+        "mean_score": 0.051221635166568996,
+        "fraction_above_deployed_threshold": 0.3096774193548387
+      },
+      {
+        "record": "nsrdb-16420",
+        "role": "normal",
+        "n": 151,
+        "mean_score": 0.0304555461772,
+        "fraction_above_deployed_threshold": 0.033112582781456956
+      },
+      {
+        "record": "nsrdb-16483",
+        "role": "normal",
+        "n": 156,
+        "mean_score": 0.022981251201673974,
+        "fraction_above_deployed_threshold": 0.01282051282051282
+      },
+      {
+        "record": "nsrdb-16539",
+        "role": "normal",
+        "n": 149,
+        "mean_score": 0.08847552281746392,
+        "fraction_above_deployed_threshold": 0.6711409395973155
+      },
+      {
+        "record": "nsrdb-16773",
+        "role": "normal",
+        "n": 121,
+        "mean_score": 0.0644442385521395,
+        "fraction_above_deployed_threshold": 0.5950413223140496
+      },
+      {
+        "record": "nsrdb-16786",
+        "role": "normal",
+        "n": 159,
+        "mean_score": 0.04223685229171112,
+        "fraction_above_deployed_threshold": 0.1761006289308176
+      },
+      {
+        "record": "nsrdb-16795",
+        "role": "normal",
+        "n": 138,
+        "mean_score": 0.056764330656234714,
+        "fraction_above_deployed_threshold": 0.42028985507246375
+      },
+      {
+        "record": "nsrdb-17052",
+        "role": "normal",
+        "n": 155,
+        "mean_score": 0.0517000518957133,
+        "fraction_above_deployed_threshold": 0.44516129032258067
+      },
+      {
+        "record": "nsrdb-17453",
+        "role": "normal",
+        "n": 153,
+        "mean_score": 0.041646094572775676,
+        "fraction_above_deployed_threshold": 0.20915032679738563
+      },
+      {
+        "record": "nsrdb-18177",
+        "role": "normal",
+        "n": 131,
+        "mean_score": 0.03301777154983727,
+        "fraction_above_deployed_threshold": 0.19083969465648856
+      },
+      {
+        "record": "nsrdb-18184",
+        "role": "normal",
+        "n": 149,
+        "mean_score": 0.03446432977937382,
+        "fraction_above_deployed_threshold": 0.11409395973154363
+      },
+      {
+        "record": "nsrdb-19088",
+        "role": "normal",
+        "n": 146,
+        "mean_score": 0.039949633950701405,
+        "fraction_above_deployed_threshold": 0.2054794520547945
+      },
+      {
+        "record": "nsrdb-19090",
+        "role": "normal",
         "n": 157,
-        "mean_score": 0.27618586126401345,
-        "fraction_above_deployed_threshold": 0.8789808917197452
+        "mean_score": 0.0320850782368928,
+        "fraction_above_deployed_threshold": 0.08280254777070063
       },
       {
-        "record": "mitdb-200",
-        "role": "anomaly",
-        "n": 206,
-        "mean_score": 0.14808596126933832,
-        "fraction_above_deployed_threshold": 0.5631067961165048
-      },
-      {
-        "record": "mitdb-203",
-        "role": "anomaly",
-        "n": 234,
-        "mean_score": 0.12822755872510483,
-        "fraction_above_deployed_threshold": 0.34615384615384615
-      },
-      {
-        "record": "mitdb-208",
-        "role": "anomaly",
-        "n": 242,
-        "mean_score": 0.09335465613656609,
-        "fraction_above_deployed_threshold": 0.17355371900826447
-      },
-      {
-        "record": "mitdb-210",
-        "role": "anomaly",
-        "n": 178,
-        "mean_score": 0.10186229037217938,
-        "fraction_above_deployed_threshold": 0.06741573033707865
-      },
-      {
-        "record": "mitdb-213",
-        "role": "anomaly",
-        "n": 197,
-        "mean_score": 0.03382035178548004,
-        "fraction_above_deployed_threshold": 0.0
-      },
-      {
-        "record": "mitdb-214",
-        "role": "anomaly",
-        "n": 176,
-        "mean_score": 0.16039122054147387,
-        "fraction_above_deployed_threshold": 0.6363636363636364
-      },
-      {
-        "record": "mitdb-219",
-        "role": "anomaly",
-        "n": 89,
-        "mean_score": 0.18917800323806777,
-        "fraction_above_deployed_threshold": 0.8089887640449438
-      },
-      {
-        "record": "mitdb-221",
-        "role": "anomaly",
-        "n": 195,
-        "mean_score": 0.2009797449192614,
-        "fraction_above_deployed_threshold": 0.8923076923076924
-      },
-      {
-        "record": "mitdb-223",
-        "role": "anomaly",
-        "n": 171,
-        "mean_score": 0.0842256958646522,
-        "fraction_above_deployed_threshold": 0.2046783625730994
-      },
-      {
-        "record": "mitdb-228",
-        "role": "anomaly",
-        "n": 163,
-        "mean_score": 0.22066286788649714,
-        "fraction_above_deployed_threshold": 0.7730061349693251
-      },
-      {
-        "record": "mitdb-233",
-        "role": "anomaly",
-        "n": 255,
-        "mean_score": 0.07535071254041818,
-        "fraction_above_deployed_threshold": 0.0
-      }
-    ],
-    "tflite_max_abs_delta": 1.043081283569336e-07,
-    "window_dependence": "Windows overlap inside a record, so window-level sensitivity is not a count of independent patients. Per-record fractions are included."
-  },
-  "rhythm_bpm": {
-    "model": "rhythm_bpm",
-    "data_source": "physionet_mitdb",
-    "params": 1286,
-    "epochs_ran": 40,
-    "n_train": 924,
-    "n_val": 259,
-    "n_test_normal": 286,
-    "n_test_anomaly": 1093,
-    "scaler": {
-      "min": 48.97959183673378,
-      "max": 91.13924050633331
-    },
-    "threshold_deployed_mean_plus_2std": 0.09294139204524547,
-    "threshold_mean_plus_1std": 0.0683905714368097,
-    "val_mae_mean": 0.04383975082837392,
-    "val_mae_std": 0.024550820608435775,
-    "auroc": 0.9820664239694432,
-    "operating_points": {
-      "mean_plus_1std": {
-        "tp": 1091,
-        "tn": 142,
-        "fp": 144,
-        "fn": 2,
-        "sensitivity": 0.9981701738334858,
-        "specificity": 0.4965034965034965,
-        "precision": 0.8834008097165992,
-        "threshold": 0.0683905714368097
-      },
-      "mean_plus_2std": {
-        "tp": 992,
-        "tn": 268,
-        "fp": 18,
-        "fn": 101,
-        "sensitivity": 0.9075937785910339,
-        "specificity": 0.9370629370629371,
-        "precision": 0.9821782178217822,
-        "threshold": 0.09294139204524547
-      }
-    },
-    "records": [
-      {
-        "record": "mitdb-220",
+        "record": "nsrdb-19093",
         "role": "normal",
-        "n": 60,
-        "mean_score": 0.029928647012019485,
-        "fraction_above_deployed_threshold": 0.0
+        "n": 159,
+        "mean_score": 0.05627629029242404,
+        "fraction_above_deployed_threshold": 0.48427672955974843
       },
       {
-        "record": "mitdb-230",
+        "record": "nsrdb-19140",
         "role": "normal",
-        "n": 117,
-        "mean_score": 0.07598644911261719,
-        "fraction_above_deployed_threshold": 0.15384615384615385
+        "n": 151,
+        "mean_score": 0.046887990832534386,
+        "fraction_above_deployed_threshold": 0.2847682119205298
       },
       {
-        "record": "mitdb-234",
+        "record": "nsrdb-19830",
         "role": "normal",
-        "n": 109,
-        "mean_score": 0.07640014706929063,
-        "fraction_above_deployed_threshold": 0.0
-      },
-      {
-        "record": "mitdb-106",
-        "role": "anomaly",
-        "n": 64,
-        "mean_score": 0.3353687629323809,
-        "fraction_above_deployed_threshold": 1.0
-      },
-      {
-        "record": "mitdb-119",
-        "role": "anomaly",
         "n": 107,
-        "mean_score": 0.256797162300333,
+        "mean_score": 0.03090236533698186,
+        "fraction_above_deployed_threshold": 0.09345794392523364
+      },
+      {
+        "record": "afdb-00735",
+        "role": "anomaly",
+        "n": 1,
+        "mean_score": 0.19471562171122062,
         "fraction_above_deployed_threshold": 1.0
       },
       {
-        "record": "mitdb-200",
+        "record": "afdb-03665",
         "role": "anomaly",
         "n": 112,
-        "mean_score": 0.22048858996261683,
-        "fraction_above_deployed_threshold": 0.9732142857142857
+        "mean_score": 0.097036181082822,
+        "fraction_above_deployed_threshold": 0.8482142857142857
       },
       {
-        "record": "mitdb-203",
+        "record": "afdb-04015",
         "role": "anomaly",
-        "n": 87,
-        "mean_score": 0.22601095234158008,
-        "fraction_above_deployed_threshold": 1.0
+        "n": 1,
+        "mean_score": 0.021270505036227405,
+        "fraction_above_deployed_threshold": 0.0
       },
       {
-        "record": "mitdb-208",
-        "role": "anomaly",
-        "n": 119,
-        "mean_score": 0.17272495964080337,
-        "fraction_above_deployed_threshold": 0.9243697478991597
-      },
-      {
-        "record": "mitdb-210",
+        "record": "afdb-04043",
         "role": "anomaly",
         "n": 41,
-        "mean_score": 0.1658853324324719,
-        "fraction_above_deployed_threshold": 1.0
+        "mean_score": 0.06403747357555688,
+        "fraction_above_deployed_threshold": 0.5853658536585366
       },
       {
-        "record": "mitdb-213",
+        "record": "afdb-04048",
         "role": "anomaly",
-        "n": 78,
-        "mean_score": 0.09063584855977803,
-        "fraction_above_deployed_threshold": 0.08974358974358974
+        "n": 2,
+        "mean_score": 0.07990854620619858,
+        "fraction_above_deployed_threshold": 0.5
       },
       {
-        "record": "mitdb-214",
+        "record": "afdb-04126",
         "role": "anomaly",
-        "n": 90,
-        "mean_score": 0.20917277271746101,
-        "fraction_above_deployed_threshold": 1.0
+        "n": 10,
+        "mean_score": 0.0386564193378391,
+        "fraction_above_deployed_threshold": 0.2
       },
       {
-        "record": "mitdb-219",
-        "role": "anomaly",
-        "n": 8,
-        "mean_score": 0.23203932874445193,
-        "fraction_above_deployed_threshold": 1.0
-      },
-      {
-        "record": "mitdb-221",
+        "record": "afdb-04746",
         "role": "anomaly",
         "n": 103,
-        "mean_score": 0.28158804410801924,
+        "mean_score": 0.11610997769188063,
+        "fraction_above_deployed_threshold": 0.9223300970873787
+      },
+      {
+        "record": "afdb-04908",
+        "role": "anomaly",
+        "n": 17,
+        "mean_score": 0.06218848090682001,
+        "fraction_above_deployed_threshold": 0.5882352941176471
+      },
+      {
+        "record": "afdb-04936",
+        "role": "anomaly",
+        "n": 140,
+        "mean_score": 0.12538931562251823,
+        "fraction_above_deployed_threshold": 0.7714285714285715
+      },
+      {
+        "record": "afdb-05091",
+        "role": "anomaly",
+        "n": 1,
+        "mean_score": 0.17012595745812478,
         "fraction_above_deployed_threshold": 1.0
       },
       {
-        "record": "mitdb-223",
+        "record": "afdb-05121",
         "role": "anomaly",
-        "n": 69,
-        "mean_score": 0.14989828920510992,
-        "fraction_above_deployed_threshold": 0.7391304347826086
-      },
-      {
-        "record": "mitdb-228",
-        "role": "anomaly",
-        "n": 96,
-        "mean_score": 0.23599466425591728,
+        "n": 108,
+        "mean_score": 0.13405584281973837,
         "fraction_above_deployed_threshold": 1.0
       },
       {
-        "record": "mitdb-233",
+        "record": "afdb-05261",
+        "role": "anomaly",
+        "n": 5,
+        "mean_score": 0.12149332430788004,
+        "fraction_above_deployed_threshold": 0.8
+      },
+      {
+        "record": "afdb-06426",
+        "role": "anomaly",
+        "n": 156,
+        "mean_score": 0.1370448269834791,
+        "fraction_above_deployed_threshold": 0.9615384615384616
+      },
+      {
+        "record": "afdb-06453",
+        "role": "anomaly",
+        "n": 3,
+        "mean_score": 0.17872634074529978,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "afdb-06995",
+        "role": "anomaly",
+        "n": 80,
+        "mean_score": 0.09369414585687484,
+        "fraction_above_deployed_threshold": 0.8625
+      },
+      {
+        "record": "afdb-07162",
+        "role": "anomaly",
+        "n": 159,
+        "mean_score": 0.24468480410207297,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "afdb-07859",
+        "role": "anomaly",
+        "n": 158,
+        "mean_score": 0.06302555613137437,
+        "fraction_above_deployed_threshold": 0.6139240506329114
+      },
+      {
+        "record": "afdb-07879",
+        "role": "anomaly",
+        "n": 112,
+        "mean_score": 0.08391257540765344,
+        "fraction_above_deployed_threshold": 0.5625
+      },
+      {
+        "record": "afdb-07910",
+        "role": "anomaly",
+        "n": 31,
+        "mean_score": 0.18965094611367067,
+        "fraction_above_deployed_threshold": 0.9354838709677419
+      },
+      {
+        "record": "afdb-08215",
+        "role": "anomaly",
+        "n": 123,
+        "mean_score": 0.20099681535113947,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "afdb-08219",
+        "role": "anomaly",
+        "n": 39,
+        "mean_score": 0.0702386008140643,
+        "fraction_above_deployed_threshold": 0.5897435897435898
+      },
+      {
+        "record": "afdb-08378",
+        "role": "anomaly",
+        "n": 51,
+        "mean_score": 0.09091661984381831,
+        "fraction_above_deployed_threshold": 0.6078431372549019
+      },
+      {
+        "record": "afdb-08405",
         "role": "anomaly",
         "n": 119,
-        "mean_score": 0.14507575459180014,
+        "mean_score": 0.11039407896498513,
+        "fraction_above_deployed_threshold": 0.8571428571428571
+      },
+      {
+        "record": "afdb-08434",
+        "role": "anomaly",
+        "n": 9,
+        "mean_score": 0.10725071074343344,
         "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "afdb-08455",
+        "role": "anomaly",
+        "n": 116,
+        "mean_score": 0.10103051622983171,
+        "fraction_above_deployed_threshold": 0.7586206896551724
+      },
+      {
+        "record": "ltafdb-00",
+        "role": "anomaly",
+        "n": 32,
+        "mean_score": 0.021450965708031112,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "ltafdb-01",
+        "role": "anomaly",
+        "n": 130,
+        "mean_score": 0.17325961363165535,
+        "fraction_above_deployed_threshold": 0.9538461538461539
+      },
+      {
+        "record": "ltafdb-03",
+        "role": "anomaly",
+        "n": 14,
+        "mean_score": 0.15638142049567597,
+        "fraction_above_deployed_threshold": 0.7857142857142857
+      },
+      {
+        "record": "ltafdb-06",
+        "role": "anomaly",
+        "n": 8,
+        "mean_score": 0.04910366409749258,
+        "fraction_above_deployed_threshold": 0.375
+      },
+      {
+        "record": "ltafdb-07",
+        "role": "anomaly",
+        "n": 26,
+        "mean_score": 0.18867389385962585,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "ltafdb-10",
+        "role": "anomaly",
+        "n": 124,
+        "mean_score": 0.1382552770241022,
+        "fraction_above_deployed_threshold": 0.9032258064516129
+      },
+      {
+        "record": "ltafdb-100",
+        "role": "anomaly",
+        "n": 21,
+        "mean_score": 0.10943274055518921,
+        "fraction_above_deployed_threshold": 0.7619047619047619
+      },
+      {
+        "record": "ltafdb-101",
+        "role": "anomaly",
+        "n": 25,
+        "mean_score": 0.12924746895074432,
+        "fraction_above_deployed_threshold": 0.92
+      },
+      {
+        "record": "ltafdb-102",
+        "role": "anomaly",
+        "n": 8,
+        "mean_score": 0.07425138538483426,
+        "fraction_above_deployed_threshold": 0.5
+      },
+      {
+        "record": "ltafdb-103",
+        "role": "anomaly",
+        "n": 99,
+        "mean_score": 0.03800739726926044,
+        "fraction_above_deployed_threshold": 0.20202020202020202
+      },
+      {
+        "record": "ltafdb-104",
+        "role": "anomaly",
+        "n": 5,
+        "mean_score": 0.09009478323917007,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "ltafdb-105",
+        "role": "anomaly",
+        "n": 37,
+        "mean_score": 0.14049427026832423,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "ltafdb-11",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.16075038036614656,
+        "fraction_above_deployed_threshold": 0.9813664596273292
+      },
+      {
+        "record": "ltafdb-110",
+        "role": "anomaly",
+        "n": 12,
+        "mean_score": 0.08572298423210332,
+        "fraction_above_deployed_threshold": 0.75
+      },
+      {
+        "record": "ltafdb-111",
+        "role": "anomaly",
+        "n": 65,
+        "mean_score": 0.132933020356756,
+        "fraction_above_deployed_threshold": 0.9846153846153847
+      },
+      {
+        "record": "ltafdb-112",
+        "role": "anomaly",
+        "n": 83,
+        "mean_score": 0.07899027542615686,
+        "fraction_above_deployed_threshold": 0.4939759036144578
+      },
+      {
+        "record": "ltafdb-113",
+        "role": "anomaly",
+        "n": 16,
+        "mean_score": 0.1025135845095954,
+        "fraction_above_deployed_threshold": 0.75
+      },
+      {
+        "record": "ltafdb-114",
+        "role": "anomaly",
+        "n": 2,
+        "mean_score": 0.03224803121398307,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "ltafdb-115",
+        "role": "anomaly",
+        "n": 137,
+        "mean_score": 0.13511260015372223,
+        "fraction_above_deployed_threshold": 0.9781021897810219
+      },
+      {
+        "record": "ltafdb-116",
+        "role": "anomaly",
+        "n": 3,
+        "mean_score": 0.06250791180982358,
+        "fraction_above_deployed_threshold": 0.6666666666666666
+      },
+      {
+        "record": "ltafdb-117",
+        "role": "anomaly",
+        "n": 114,
+        "mean_score": 0.053456017918931044,
+        "fraction_above_deployed_threshold": 0.38596491228070173
+      },
+      {
+        "record": "ltafdb-118",
+        "role": "anomaly",
+        "n": 46,
+        "mean_score": 0.022933775612281344,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "ltafdb-119",
+        "role": "anomaly",
+        "n": 29,
+        "mean_score": 0.05671515688021806,
+        "fraction_above_deployed_threshold": 0.3448275862068966
+      },
+      {
+        "record": "ltafdb-12",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.14435245974137198,
+        "fraction_above_deployed_threshold": 0.9875776397515528
+      },
+      {
+        "record": "ltafdb-120",
+        "role": "anomaly",
+        "n": 4,
+        "mean_score": 0.16678680510570607,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "ltafdb-121",
+        "role": "anomaly",
+        "n": 38,
+        "mean_score": 0.14550200634325544,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "ltafdb-122",
+        "role": "anomaly",
+        "n": 50,
+        "mean_score": 0.22287946808187084,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "ltafdb-13",
+        "role": "anomaly",
+        "n": 42,
+        "mean_score": 0.22949801449954665,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "ltafdb-15",
+        "role": "anomaly",
+        "n": 159,
+        "mean_score": 0.18635373509993386,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "ltafdb-16",
+        "role": "anomaly",
+        "n": 3,
+        "mean_score": 0.1307746688697349,
+        "fraction_above_deployed_threshold": 0.6666666666666666
+      },
+      {
+        "record": "ltafdb-17",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.11563497116606365,
+        "fraction_above_deployed_threshold": 0.8074534161490683
+      },
+      {
+        "record": "ltafdb-18",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.10549774736655765,
+        "fraction_above_deployed_threshold": 0.7080745341614907
+      },
+      {
+        "record": "ltafdb-20",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.19224901929784377,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "ltafdb-200",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.22448412043178098,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "ltafdb-201",
+        "role": "anomaly",
+        "n": 152,
+        "mean_score": 0.2259998609570852,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "ltafdb-202",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.09294472418539099,
+        "fraction_above_deployed_threshold": 0.6770186335403726
+      },
+      {
+        "record": "ltafdb-203",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.22961288667159585,
+        "fraction_above_deployed_threshold": 0.9937888198757764
+      },
+      {
+        "record": "ltafdb-204",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.09434680099255843,
+        "fraction_above_deployed_threshold": 0.5527950310559007
+      },
+      {
+        "record": "ltafdb-205",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.16219844867970237,
+        "fraction_above_deployed_threshold": 0.9937888198757764
+      },
+      {
+        "record": "ltafdb-206",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.12643438046165015,
+        "fraction_above_deployed_threshold": 0.7888198757763976
+      },
+      {
+        "record": "ltafdb-207",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.10301311054634954,
+        "fraction_above_deployed_threshold": 0.9130434782608695
+      },
+      {
+        "record": "ltafdb-208",
+        "role": "anomaly",
+        "n": 160,
+        "mean_score": 0.16551620984848706,
+        "fraction_above_deployed_threshold": 0.9
+      },
+      {
+        "record": "ltafdb-21",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.21298979276463742,
+        "fraction_above_deployed_threshold": 0.9937888198757764
+      },
+      {
+        "record": "ltafdb-22",
+        "role": "anomaly",
+        "n": 3,
+        "mean_score": 0.031700360457309416,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "ltafdb-23",
+        "role": "anomaly",
+        "n": 49,
+        "mean_score": 0.17671808170767125,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "ltafdb-25",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.12016783733012795,
+        "fraction_above_deployed_threshold": 0.906832298136646
+      },
+      {
+        "record": "ltafdb-26",
+        "role": "anomaly",
+        "n": 150,
+        "mean_score": 0.14557363410385118,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "ltafdb-28",
+        "role": "anomaly",
+        "n": 56,
+        "mean_score": 0.07842143508501255,
+        "fraction_above_deployed_threshold": 0.6964285714285714
+      },
+      {
+        "record": "ltafdb-32",
+        "role": "anomaly",
+        "n": 6,
+        "mean_score": 0.18107520464773255,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "ltafdb-33",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.11770809671112703,
+        "fraction_above_deployed_threshold": 0.8571428571428571
+      },
+      {
+        "record": "ltafdb-34",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.0997465759247774,
+        "fraction_above_deployed_threshold": 0.6708074534161491
+      },
+      {
+        "record": "ltafdb-35",
+        "role": "anomaly",
+        "n": 29,
+        "mean_score": 0.27221432883513674,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "ltafdb-38",
+        "role": "anomaly",
+        "n": 4,
+        "mean_score": 0.14372289213041464,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "ltafdb-39",
+        "role": "anomaly",
+        "n": 133,
+        "mean_score": 0.10877397784630634,
+        "fraction_above_deployed_threshold": 0.7669172932330827
+      },
+      {
+        "record": "ltafdb-42",
+        "role": "anomaly",
+        "n": 57,
+        "mean_score": 0.06610355878699947,
+        "fraction_above_deployed_threshold": 0.5789473684210527
+      },
+      {
+        "record": "ltafdb-43",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.1558926199430059,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "ltafdb-44",
+        "role": "anomaly",
+        "n": 160,
+        "mean_score": 0.14858839725371864,
+        "fraction_above_deployed_threshold": 0.83125
+      },
+      {
+        "record": "ltafdb-45",
+        "role": "anomaly",
+        "n": 29,
+        "mean_score": 0.10372535008844345,
+        "fraction_above_deployed_threshold": 0.9310344827586207
+      },
+      {
+        "record": "ltafdb-48",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.0931529221052768,
+        "fraction_above_deployed_threshold": 0.7018633540372671
+      },
+      {
+        "record": "ltafdb-49",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.13891009151549938,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "ltafdb-51",
+        "role": "anomaly",
+        "n": 11,
+        "mean_score": 0.2034596760397909,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "ltafdb-53",
+        "role": "anomaly",
+        "n": 63,
+        "mean_score": 0.1807804473406738,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "ltafdb-54",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.15631085962365626,
+        "fraction_above_deployed_threshold": 0.9751552795031055
+      },
+      {
+        "record": "ltafdb-55",
+        "role": "anomaly",
+        "n": 40,
+        "mean_score": 0.08411350220705693,
+        "fraction_above_deployed_threshold": 0.575
+      },
+      {
+        "record": "ltafdb-56",
+        "role": "anomaly",
+        "n": 55,
+        "mean_score": 0.15138022446782903,
+        "fraction_above_deployed_threshold": 0.8
+      },
+      {
+        "record": "ltafdb-58",
+        "role": "anomaly",
+        "n": 55,
+        "mean_score": 0.1108230114445241,
+        "fraction_above_deployed_threshold": 0.8
+      },
+      {
+        "record": "ltafdb-60",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.11728318799954561,
+        "fraction_above_deployed_threshold": 0.9440993788819876
+      },
+      {
+        "record": "ltafdb-62",
+        "role": "anomaly",
+        "n": 160,
+        "mean_score": 0.1885879895115375,
+        "fraction_above_deployed_threshold": 0.98125
+      },
+      {
+        "record": "ltafdb-64",
+        "role": "anomaly",
+        "n": 36,
+        "mean_score": 0.0959277518717917,
+        "fraction_above_deployed_threshold": 0.8333333333333334
+      },
+      {
+        "record": "ltafdb-65",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.1588576707119036,
+        "fraction_above_deployed_threshold": 0.9937888198757764
+      },
+      {
+        "record": "ltafdb-68",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.03768517907881457,
+        "fraction_above_deployed_threshold": 0.20496894409937888
+      },
+      {
+        "record": "ltafdb-69",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.08555164871261738,
+        "fraction_above_deployed_threshold": 0.7329192546583851
+      },
+      {
+        "record": "ltafdb-70",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.13312645611475016,
+        "fraction_above_deployed_threshold": 0.9565217391304348
+      },
+      {
+        "record": "ltafdb-71",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.13990966290159354,
+        "fraction_above_deployed_threshold": 0.9875776397515528
+      },
+      {
+        "record": "ltafdb-72",
+        "role": "anomaly",
+        "n": 143,
+        "mean_score": 0.09171976186284793,
+        "fraction_above_deployed_threshold": 0.7062937062937062
+      },
+      {
+        "record": "ltafdb-74",
+        "role": "anomaly",
+        "n": 150,
+        "mean_score": 0.20193712865083854,
+        "fraction_above_deployed_threshold": 0.96
+      },
+      {
+        "record": "ltafdb-75",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.0999775469103819,
+        "fraction_above_deployed_threshold": 0.6770186335403726
       }
     ],
     "tflite_max_abs_delta": 2.384185791015625e-07,
-    "window_dependence": "Windows overlap inside a record, so window-level sensitivity is not a count of independent patients. Per-record fractions are included."
+    "groups": {
+      "afdb|af": {
+        "dataset": "afdb",
+        "kind": "af",
+        "n_windows": 1697,
+        "n_subjects": 25,
+        "mean_score": 0.12466351324885559,
+        "sensitivity": 0.8220388921626399,
+        "auroc_vs_heldout_normals": 0.8658780564103683,
+        "subjects_mean_above_threshold": 23,
+        "n_subjects_scored": 25
+      },
+      "afdb|brady": {
+        "dataset": "afdb",
+        "kind": "brady",
+        "n_windows": 4,
+        "n_subjects": 2,
+        "mean_score": 0.08331557603128507,
+        "sensitivity": 1.0,
+        "auroc_vs_heldout_normals": 0.9030178326474623,
+        "subjects_mean_above_threshold": 2,
+        "n_subjects_scored": 2
+      },
+      "afdb|normal": {
+        "dataset": "afdb",
+        "kind": "normal",
+        "n_windows": 2051,
+        "n_subjects": 23,
+        "mean_score": 0.047094374625163,
+        "specificity": 0.7108727450024378,
+        "subjects_mean_above_threshold": 8,
+        "n_subjects_scored": 23
+      },
+      "afdb|tachy": {
+        "dataset": "afdb",
+        "kind": "tachy",
+        "n_windows": 221,
+        "n_subjects": 7,
+        "mean_score": 0.028807056358207968,
+        "sensitivity": 0.09954751131221719,
+        "auroc_vs_heldout_normals": 0.3186823827346703,
+        "subjects_mean_above_threshold": 2,
+        "n_subjects_scored": 7
+      },
+      "chf2db|chf": {
+        "dataset": "chf2db",
+        "kind": "chf",
+        "n_windows": 2371,
+        "n_subjects": 29,
+        "mean_score": 0.02185447351814539,
+        "sensitivity": 0.059890341628005064,
+        "auroc_vs_heldout_normals": 0.19261388323356238,
+        "subjects_mean_above_threshold": 3,
+        "n_subjects_scored": 29
+      },
+      "chf2db|ectopy": {
+        "dataset": "chf2db",
+        "kind": "ectopy",
+        "n_windows": 1144,
+        "n_subjects": 27,
+        "mean_score": 0.06327488314234105,
+        "sensitivity": 0.46416083916083917,
+        "auroc_vs_heldout_normals": 0.6380735177031474,
+        "subjects_mean_above_threshold": 11,
+        "n_subjects_scored": 27
+      },
+      "chf2db|sve": {
+        "dataset": "chf2db",
+        "kind": "sve",
+        "n_windows": 220,
+        "n_subjects": 21,
+        "mean_score": 0.048280689515883685,
+        "sensitivity": 0.30454545454545456,
+        "auroc_vs_heldout_normals": 0.5581244544207508,
+        "subjects_mean_above_threshold": 5,
+        "n_subjects_scored": 21
+      },
+      "chf2db|tachy": {
+        "dataset": "chf2db",
+        "kind": "tachy",
+        "n_windows": 790,
+        "n_subjects": 24,
+        "mean_score": 0.023895979003490206,
+        "sensitivity": 0.04177215189873418,
+        "auroc_vs_heldout_normals": 0.23629664357278043,
+        "subjects_mean_above_threshold": 1,
+        "n_subjects_scored": 24
+      },
+      "ltafdb|af": {
+        "dataset": "ltafdb",
+        "kind": "af",
+        "n_windows": 7380,
+        "n_subjects": 77,
+        "mean_score": 0.13648521737933128,
+        "sensitivity": 0.8375338753387533,
+        "auroc_vs_heldout_normals": 0.8769838773833555,
+        "subjects_mean_above_threshold": 70,
+        "n_subjects_scored": 77
+      },
+      "ltafdb|brady": {
+        "dataset": "ltafdb",
+        "kind": "brady",
+        "n_windows": 200,
+        "n_subjects": 12,
+        "mean_score": 0.10185400994684962,
+        "sensitivity": 1.0,
+        "auroc_vs_heldout_normals": 0.9491385459533608,
+        "subjects_mean_above_threshold": 12,
+        "n_subjects_scored": 12
+      },
+      "ltafdb|ectopy": {
+        "dataset": "ltafdb",
+        "kind": "ectopy",
+        "n_windows": 784,
+        "n_subjects": 41,
+        "mean_score": 0.17668192535246996,
+        "sensitivity": 0.9068877551020408,
+        "auroc_vs_heldout_normals": 0.924519890260631,
+        "subjects_mean_above_threshold": 39,
+        "n_subjects_scored": 41
+      },
+      "ltafdb|normal": {
+        "dataset": "ltafdb",
+        "kind": "normal",
+        "n_windows": 3865,
+        "n_subjects": 49,
+        "mean_score": 0.02994236240934514,
+        "specificity": 0.8589909443725744,
+        "subjects_mean_above_threshold": 6,
+        "n_subjects_scored": 49
+      },
+      "ltafdb|sve": {
+        "dataset": "ltafdb",
+        "kind": "sve",
+        "n_windows": 1132,
+        "n_subjects": 48,
+        "mean_score": 0.12291104352916501,
+        "sensitivity": 0.8180212014134276,
+        "auroc_vs_heldout_normals": 0.869127804679434,
+        "subjects_mean_above_threshold": 43,
+        "n_subjects_scored": 48
+      },
+      "ltafdb|tachy": {
+        "dataset": "ltafdb",
+        "kind": "tachy",
+        "n_windows": 118,
+        "n_subjects": 16,
+        "mean_score": 0.024402829825649258,
+        "sensitivity": 0.059322033898305086,
+        "auroc_vs_heldout_normals": 0.24599753551417075,
+        "subjects_mean_above_threshold": 1,
+        "n_subjects_scored": 16
+      },
+      "mitdb|af": {
+        "dataset": "mitdb",
+        "kind": "af",
+        "n_windows": 616,
+        "n_subjects": 8,
+        "mean_score": 0.14375542950062337,
+        "sensitivity": 0.9431818181818182,
+        "auroc_vs_heldout_normals": 0.9513775319330875,
+        "subjects_mean_above_threshold": 8,
+        "n_subjects_scored": 8
+      },
+      "mitdb|brady": {
+        "dataset": "mitdb",
+        "kind": "brady",
+        "n_windows": 66,
+        "n_subjects": 5,
+        "mean_score": 0.10473430999297609,
+        "sensitivity": 1.0,
+        "auroc_vs_heldout_normals": 0.9514361724238267,
+        "subjects_mean_above_threshold": 5,
+        "n_subjects_scored": 5
+      },
+      "mitdb|ectopy": {
+        "dataset": "mitdb",
+        "kind": "ectopy",
+        "n_windows": 1309,
+        "n_subjects": 36,
+        "mean_score": 0.1281141309214269,
+        "sensitivity": 0.7303284950343774,
+        "auroc_vs_heldout_normals": 0.8121166012233549,
+        "subjects_mean_above_threshold": 27,
+        "n_subjects_scored": 36
+      },
+      "mitdb|normal": {
+        "dataset": "mitdb",
+        "kind": "normal",
+        "n_windows": 1882,
+        "n_subjects": 37,
+        "mean_score": 0.04181174444767655,
+        "specificity": 0.7476089266737513,
+        "subjects_mean_above_threshold": 14,
+        "n_subjects_scored": 37
+      },
+      "mitdb|other": {
+        "dataset": "mitdb",
+        "kind": "other",
+        "n_windows": 234,
+        "n_subjects": 6,
+        "mean_score": 0.04314543605647553,
+        "sensitivity": 0.15384615384615385,
+        "auroc_vs_heldout_normals": 0.6189956971849976,
+        "subjects_mean_above_threshold": 1,
+        "n_subjects_scored": 6
+      },
+      "mitdb|sve": {
+        "dataset": "mitdb",
+        "kind": "sve",
+        "n_windows": 294,
+        "n_subjects": 21,
+        "mean_score": 0.09374395951578746,
+        "sensitivity": 0.5408163265306123,
+        "auroc_vs_heldout_normals": 0.737657587040303,
+        "subjects_mean_above_threshold": 16,
+        "n_subjects_scored": 21
+      },
+      "mitdb|tachy": {
+        "dataset": "mitdb",
+        "kind": "tachy",
+        "n_windows": 80,
+        "n_subjects": 4,
+        "mean_score": 0.021451962933360973,
+        "sensitivity": 0.0,
+        "auroc_vs_heldout_normals": 0.22279835390946498,
+        "subjects_mean_above_threshold": 0,
+        "n_subjects_scored": 4
+      },
+      "nsr2db|brady": {
+        "dataset": "nsr2db",
+        "kind": "brady",
+        "n_windows": 45,
+        "n_subjects": 6,
+        "mean_score": 0.09964614035244344,
+        "sensitivity": 1.0,
+        "auroc_vs_heldout_normals": 0.9485688157293096,
+        "subjects_mean_above_threshold": 6,
+        "n_subjects_scored": 6
+      },
+      "nsr2db|ectopy": {
+        "dataset": "nsr2db",
+        "kind": "ectopy",
+        "n_windows": 160,
+        "n_subjects": 22,
+        "mean_score": 0.07033662025485925,
+        "sensitivity": 0.5375,
+        "auroc_vs_heldout_normals": 0.7005195473251029,
+        "subjects_mean_above_threshold": 13,
+        "n_subjects_scored": 22
+      },
+      "nsr2db|normal": {
+        "dataset": "nsr2db",
+        "kind": "normal",
+        "n_windows": 7139,
+        "n_subjects": 54,
+        "mean_score": 0.0300179027289972,
+        "specificity": 0.8855582014287715,
+        "subjects_mean_above_threshold": 2,
+        "n_subjects_scored": 54
+      },
+      "nsr2db|sve": {
+        "dataset": "nsr2db",
+        "kind": "sve",
+        "n_windows": 219,
+        "n_subjects": 32,
+        "mean_score": 0.10308188458961563,
+        "sensitivity": 0.776255707762557,
+        "auroc_vs_heldout_normals": 0.828338062398607,
+        "subjects_mean_above_threshold": 21,
+        "n_subjects_scored": 32
+      },
+      "nsr2db|tachy": {
+        "dataset": "nsr2db",
+        "kind": "tachy",
+        "n_windows": 836,
+        "n_subjects": 49,
+        "mean_score": 0.02128545824396681,
+        "sensitivity": 0.0035885167464114833,
+        "auroc_vs_heldout_normals": 0.21745394162548157,
+        "subjects_mean_above_threshold": 0,
+        "n_subjects_scored": 49
+      },
+      "nsrdb|brady": {
+        "dataset": "nsrdb",
+        "kind": "brady",
+        "n_windows": 51,
+        "n_subjects": 4,
+        "mean_score": 0.10119160704298476,
+        "sensitivity": 1.0,
+        "auroc_vs_heldout_normals": 0.9502407272922886,
+        "subjects_mean_above_threshold": 4,
+        "n_subjects_scored": 4
+      },
+      "nsrdb|normal": {
+        "dataset": "nsrdb",
+        "kind": "normal",
+        "n_windows": 2623,
+        "n_subjects": 18,
+        "mean_score": 0.045052423277268695,
+        "specificity": 0.7289363324437667,
+        "subjects_mean_above_threshold": 5,
+        "n_subjects_scored": 18
+      },
+      "nsrdb|sve": {
+        "dataset": "nsrdb",
+        "kind": "sve",
+        "n_windows": 3,
+        "n_subjects": 2,
+        "mean_score": 0.09278793954048996,
+        "sensitivity": 0.6666666666666666,
+        "auroc_vs_heldout_normals": 0.8233196159122085,
+        "subjects_mean_above_threshold": 1,
+        "n_subjects_scored": 2
+      },
+      "nsrdb|tachy": {
+        "dataset": "nsrdb",
+        "kind": "tachy",
+        "n_windows": 187,
+        "n_subjects": 17,
+        "mean_score": 0.02183183894766604,
+        "sensitivity": 0.0,
+        "auroc_vs_heldout_normals": 0.23025608297939448,
+        "subjects_mean_above_threshold": 0,
+        "n_subjects_scored": 17
+      }
+    },
+    "window_dependence": "Windows do not overlap inside a recording (stride is at least the window). Subject-level means are reported alongside window scores."
+  },
+  "rhythm_bpm": {
+    "model": "rhythm_bpm",
+    "data_source": "physionet_odc_by_rr",
+    "params": 1286,
+    "epochs_ran": 40,
+    "n_train": 5097,
+    "n_val": 1170,
+    "n_test_normal": 3787,
+    "n_test_anomaly": 7412,
+    "scaler": {
+      "min": 12.367149758454106,
+      "max": 103.78378378378379
+    },
+    "threshold_deployed_mean_plus_2std": 0.11415560455085966,
+    "threshold_mean_plus_1std": 0.07075207701237135,
+    "val_mae_mean": 0.027348549473883054,
+    "val_mae_std": 0.0434035275384883,
+    "auroc": 0.9632960189451487,
+    "operating_points": {
+      "mean_plus_1std": {
+        "tp": 6275,
+        "tn": 3621,
+        "fp": 166,
+        "fn": 1137,
+        "sensitivity": 0.8466001079330815,
+        "specificity": 0.9561658304726697,
+        "precision": 0.9742276044092533,
+        "threshold": 0.07075207701237135
+      },
+      "mean_plus_2std": {
+        "tp": 3156,
+        "tn": 3699,
+        "fp": 88,
+        "fn": 4256,
+        "sensitivity": 0.42579600647598487,
+        "specificity": 0.9767626089252707,
+        "precision": 0.9728729963008631,
+        "threshold": 0.11415560455085966
+      }
+    },
+    "records": [
+      {
+        "record": "nsr2db-nsr014",
+        "role": "normal",
+        "n": 138,
+        "mean_score": 0.035579959062986846,
+        "fraction_above_deployed_threshold": 0.007246376811594203
+      },
+      {
+        "record": "nsr2db-nsr019",
+        "role": "normal",
+        "n": 135,
+        "mean_score": 0.018770900149947388,
+        "fraction_above_deployed_threshold": 0.014814814814814815
+      },
+      {
+        "record": "nsr2db-nsr025",
+        "role": "normal",
+        "n": 116,
+        "mean_score": 0.04375916686493924,
+        "fraction_above_deployed_threshold": 0.04310344827586207
+      },
+      {
+        "record": "nsr2db-nsr030",
+        "role": "normal",
+        "n": 149,
+        "mean_score": 0.02610157449335808,
+        "fraction_above_deployed_threshold": 0.06711409395973154
+      },
+      {
+        "record": "nsr2db-nsr036",
+        "role": "normal",
+        "n": 147,
+        "mean_score": 0.036936602282294166,
+        "fraction_above_deployed_threshold": 0.061224489795918366
+      },
+      {
+        "record": "nsr2db-nsr038",
+        "role": "normal",
+        "n": 146,
+        "mean_score": 0.03752116611572142,
+        "fraction_above_deployed_threshold": 0.08904109589041095
+      },
+      {
+        "record": "nsr2db-nsr051",
+        "role": "normal",
+        "n": 152,
+        "mean_score": 0.03755044719010463,
+        "fraction_above_deployed_threshold": 0.019736842105263157
+      },
+      {
+        "record": "nsr2db-nsr052",
+        "role": "normal",
+        "n": 122,
+        "mean_score": 0.03170753447872921,
+        "fraction_above_deployed_threshold": 0.04918032786885246
+      },
+      {
+        "record": "nsrdb-16265",
+        "role": "normal",
+        "n": 146,
+        "mean_score": 0.03842488315137855,
+        "fraction_above_deployed_threshold": 0.00684931506849315
+      },
+      {
+        "record": "nsrdb-16272",
+        "role": "normal",
+        "n": 154,
+        "mean_score": 0.03312621298062777,
+        "fraction_above_deployed_threshold": 0.09090909090909091
+      },
+      {
+        "record": "nsrdb-16273",
+        "role": "normal",
+        "n": 152,
+        "mean_score": 0.030532034796154895,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "nsrdb-16420",
+        "role": "normal",
+        "n": 156,
+        "mean_score": 0.023620250317639178,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "nsrdb-16483",
+        "role": "normal",
+        "n": 156,
+        "mean_score": 0.020882919442675358,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "nsrdb-16539",
+        "role": "normal",
+        "n": 153,
+        "mean_score": 0.053284776841398034,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "nsrdb-16773",
+        "role": "normal",
+        "n": 108,
+        "mean_score": 0.04014372433656585,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "nsrdb-16786",
+        "role": "normal",
+        "n": 161,
+        "mean_score": 0.026269064200704042,
+        "fraction_above_deployed_threshold": 0.006211180124223602
+      },
+      {
+        "record": "nsrdb-16795",
+        "role": "normal",
+        "n": 140,
+        "mean_score": 0.035797195985195596,
+        "fraction_above_deployed_threshold": 0.007142857142857143
+      },
+      {
+        "record": "nsrdb-17052",
+        "role": "normal",
+        "n": 160,
+        "mean_score": 0.028032942723222442,
+        "fraction_above_deployed_threshold": 0.00625
+      },
+      {
+        "record": "nsrdb-17453",
+        "role": "normal",
+        "n": 156,
+        "mean_score": 0.03411318683055338,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "nsrdb-18177",
+        "role": "normal",
+        "n": 136,
+        "mean_score": 0.031805534955719215,
+        "fraction_above_deployed_threshold": 0.014705882352941176
+      },
+      {
+        "record": "nsrdb-18184",
+        "role": "normal",
+        "n": 157,
+        "mean_score": 0.029802025486788192,
+        "fraction_above_deployed_threshold": 0.006369426751592357
+      },
+      {
+        "record": "nsrdb-19088",
+        "role": "normal",
+        "n": 152,
+        "mean_score": 0.041881201703909805,
+        "fraction_above_deployed_threshold": 0.05263157894736842
+      },
+      {
+        "record": "nsrdb-19090",
+        "role": "normal",
+        "n": 160,
+        "mean_score": 0.02386757967695383,
+        "fraction_above_deployed_threshold": 0.01875
+      },
+      {
+        "record": "nsrdb-19093",
+        "role": "normal",
+        "n": 159,
+        "mean_score": 0.025080539149802992,
+        "fraction_above_deployed_threshold": 0.006289308176100629
+      },
+      {
+        "record": "nsrdb-19140",
+        "role": "normal",
+        "n": 154,
+        "mean_score": 0.03357163686352533,
+        "fraction_above_deployed_threshold": 0.006493506493506494
+      },
+      {
+        "record": "nsrdb-19830",
+        "role": "normal",
+        "n": 122,
+        "mean_score": 0.03054483325415456,
+        "fraction_above_deployed_threshold": 0.040983606557377046
+      },
+      {
+        "record": "afdb-00735",
+        "role": "anomaly",
+        "n": 1,
+        "mean_score": 0.13689892091529993,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "afdb-03665",
+        "role": "anomaly",
+        "n": 109,
+        "mean_score": 0.08174813361669696,
+        "fraction_above_deployed_threshold": 0.1559633027522936
+      },
+      {
+        "record": "afdb-04015",
+        "role": "anomaly",
+        "n": 1,
+        "mean_score": 0.06837102328268352,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "afdb-04043",
+        "role": "anomaly",
+        "n": 33,
+        "mean_score": 0.09715481166180684,
+        "fraction_above_deployed_threshold": 0.21212121212121213
+      },
+      {
+        "record": "afdb-04048",
+        "role": "anomaly",
+        "n": 2,
+        "mean_score": 0.062426765021912356,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "afdb-04126",
+        "role": "anomaly",
+        "n": 7,
+        "mean_score": 0.06679032487681473,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "afdb-04746",
+        "role": "anomaly",
+        "n": 87,
+        "mean_score": 0.1111052672252636,
+        "fraction_above_deployed_threshold": 0.42528735632183906
+      },
+      {
+        "record": "afdb-04908",
+        "role": "anomaly",
+        "n": 15,
+        "mean_score": 0.07658766899927985,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "afdb-04936",
+        "role": "anomaly",
+        "n": 132,
+        "mean_score": 0.11503693864293064,
+        "fraction_above_deployed_threshold": 0.5984848484848485
+      },
+      {
+        "record": "afdb-05121",
+        "role": "anomaly",
+        "n": 106,
+        "mean_score": 0.11391350080445395,
+        "fraction_above_deployed_threshold": 0.5283018867924528
+      },
+      {
+        "record": "afdb-05261",
+        "role": "anomaly",
+        "n": 2,
+        "mean_score": 0.1165346510195649,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "afdb-06426",
+        "role": "anomaly",
+        "n": 157,
+        "mean_score": 0.12694429163898482,
+        "fraction_above_deployed_threshold": 0.732484076433121
+      },
+      {
+        "record": "afdb-06453",
+        "role": "anomaly",
+        "n": 1,
+        "mean_score": 0.11390443131851023,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "afdb-06995",
+        "role": "anomaly",
+        "n": 74,
+        "mean_score": 0.09743259812941181,
+        "fraction_above_deployed_threshold": 0.1891891891891892
+      },
+      {
+        "record": "afdb-07162",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.12559327379109023,
+        "fraction_above_deployed_threshold": 0.6956521739130435
+      },
+      {
+        "record": "afdb-07859",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.07447437783788435,
+        "fraction_above_deployed_threshold": 0.049689440993788817
+      },
+      {
+        "record": "afdb-07879",
+        "role": "anomaly",
+        "n": 99,
+        "mean_score": 0.10298831123390356,
+        "fraction_above_deployed_threshold": 0.37373737373737376
+      },
+      {
+        "record": "afdb-07910",
+        "role": "anomaly",
+        "n": 24,
+        "mean_score": 0.13241950989573967,
+        "fraction_above_deployed_threshold": 0.875
+      },
+      {
+        "record": "afdb-08215",
+        "role": "anomaly",
+        "n": 129,
+        "mean_score": 0.11352609522137545,
+        "fraction_above_deployed_threshold": 0.5271317829457365
+      },
+      {
+        "record": "afdb-08219",
+        "role": "anomaly",
+        "n": 37,
+        "mean_score": 0.09358535392217378,
+        "fraction_above_deployed_threshold": 0.1891891891891892
+      },
+      {
+        "record": "afdb-08378",
+        "role": "anomaly",
+        "n": 40,
+        "mean_score": 0.09348363046088956,
+        "fraction_above_deployed_threshold": 0.25
+      },
+      {
+        "record": "afdb-08405",
+        "role": "anomaly",
+        "n": 115,
+        "mean_score": 0.11861638178481167,
+        "fraction_above_deployed_threshold": 0.6434782608695652
+      },
+      {
+        "record": "afdb-08434",
+        "role": "anomaly",
+        "n": 7,
+        "mean_score": 0.11059699274562658,
+        "fraction_above_deployed_threshold": 0.42857142857142855
+      },
+      {
+        "record": "afdb-08455",
+        "role": "anomaly",
+        "n": 110,
+        "mean_score": 0.11147880360262684,
+        "fraction_above_deployed_threshold": 0.4909090909090909
+      },
+      {
+        "record": "ltafdb-00",
+        "role": "anomaly",
+        "n": 3,
+        "mean_score": 0.05010810693105062,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "ltafdb-01",
+        "role": "anomaly",
+        "n": 121,
+        "mean_score": 0.1179118498028947,
+        "fraction_above_deployed_threshold": 0.5537190082644629
+      },
+      {
+        "record": "ltafdb-03",
+        "role": "anomaly",
+        "n": 10,
+        "mean_score": 0.1264721728009171,
+        "fraction_above_deployed_threshold": 0.6
+      },
+      {
+        "record": "ltafdb-06",
+        "role": "anomaly",
+        "n": 6,
+        "mean_score": 0.07616536038408471,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "ltafdb-07",
+        "role": "anomaly",
+        "n": 8,
+        "mean_score": 0.154842436222436,
+        "fraction_above_deployed_threshold": 0.875
+      },
+      {
+        "record": "ltafdb-10",
+        "role": "anomaly",
+        "n": 104,
+        "mean_score": 0.096386927996866,
+        "fraction_above_deployed_threshold": 0.125
+      },
+      {
+        "record": "ltafdb-100",
+        "role": "anomaly",
+        "n": 11,
+        "mean_score": 0.08392899943541375,
+        "fraction_above_deployed_threshold": 0.18181818181818182
+      },
+      {
+        "record": "ltafdb-101",
+        "role": "anomaly",
+        "n": 18,
+        "mean_score": 0.11069699150345069,
+        "fraction_above_deployed_threshold": 0.3333333333333333
+      },
+      {
+        "record": "ltafdb-102",
+        "role": "anomaly",
+        "n": 6,
+        "mean_score": 0.08621484135692543,
+        "fraction_above_deployed_threshold": 0.16666666666666666
+      },
+      {
+        "record": "ltafdb-103",
+        "role": "anomaly",
+        "n": 76,
+        "mean_score": 0.06938446613729801,
+        "fraction_above_deployed_threshold": 0.02631578947368421
+      },
+      {
+        "record": "ltafdb-104",
+        "role": "anomaly",
+        "n": 4,
+        "mean_score": 0.06369337694922583,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "ltafdb-105",
+        "role": "anomaly",
+        "n": 40,
+        "mean_score": 0.07130685950589481,
+        "fraction_above_deployed_threshold": 0.025
+      },
+      {
+        "record": "ltafdb-11",
+        "role": "anomaly",
+        "n": 153,
+        "mean_score": 0.12619473821158017,
+        "fraction_above_deployed_threshold": 0.6601307189542484
+      },
+      {
+        "record": "ltafdb-110",
+        "role": "anomaly",
+        "n": 8,
+        "mean_score": 0.09957032191013523,
+        "fraction_above_deployed_threshold": 0.125
+      },
+      {
+        "record": "ltafdb-111",
+        "role": "anomaly",
+        "n": 55,
+        "mean_score": 0.09793252420655522,
+        "fraction_above_deployed_threshold": 0.2909090909090909
+      },
+      {
+        "record": "ltafdb-112",
+        "role": "anomaly",
+        "n": 63,
+        "mean_score": 0.08164666866298366,
+        "fraction_above_deployed_threshold": 0.2222222222222222
+      },
+      {
+        "record": "ltafdb-113",
+        "role": "anomaly",
+        "n": 13,
+        "mean_score": 0.10933350569399866,
+        "fraction_above_deployed_threshold": 0.38461538461538464
+      },
+      {
+        "record": "ltafdb-114",
+        "role": "anomaly",
+        "n": 2,
+        "mean_score": 0.10780612906882314,
+        "fraction_above_deployed_threshold": 0.5
+      },
+      {
+        "record": "ltafdb-115",
+        "role": "anomaly",
+        "n": 136,
+        "mean_score": 0.09105142827100428,
+        "fraction_above_deployed_threshold": 0.25735294117647056
+      },
+      {
+        "record": "ltafdb-116",
+        "role": "anomaly",
+        "n": 2,
+        "mean_score": 0.11633829002747736,
+        "fraction_above_deployed_threshold": 0.5
+      },
+      {
+        "record": "ltafdb-117",
+        "role": "anomaly",
+        "n": 69,
+        "mean_score": 0.08503518313786751,
+        "fraction_above_deployed_threshold": 0.17391304347826086
+      },
+      {
+        "record": "ltafdb-118",
+        "role": "anomaly",
+        "n": 29,
+        "mean_score": 0.05091764041216685,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "ltafdb-119",
+        "role": "anomaly",
+        "n": 8,
+        "mean_score": 0.09910883446442514,
+        "fraction_above_deployed_threshold": 0.375
+      },
+      {
+        "record": "ltafdb-12",
+        "role": "anomaly",
+        "n": 137,
+        "mean_score": 0.1031360895736699,
+        "fraction_above_deployed_threshold": 0.24817518248175183
+      },
+      {
+        "record": "ltafdb-120",
+        "role": "anomaly",
+        "n": 1,
+        "mean_score": 0.15003754969366015,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "ltafdb-121",
+        "role": "anomaly",
+        "n": 21,
+        "mean_score": 0.11577676336610268,
+        "fraction_above_deployed_threshold": 0.6666666666666666
+      },
+      {
+        "record": "ltafdb-122",
+        "role": "anomaly",
+        "n": 33,
+        "mean_score": 0.12504335626050178,
+        "fraction_above_deployed_threshold": 0.6060606060606061
+      },
+      {
+        "record": "ltafdb-13",
+        "role": "anomaly",
+        "n": 40,
+        "mean_score": 0.1241499203689151,
+        "fraction_above_deployed_threshold": 0.65
+      },
+      {
+        "record": "ltafdb-15",
+        "role": "anomaly",
+        "n": 154,
+        "mean_score": 0.09357066713857809,
+        "fraction_above_deployed_threshold": 0.07792207792207792
+      },
+      {
+        "record": "ltafdb-16",
+        "role": "anomaly",
+        "n": 2,
+        "mean_score": 0.14297192114272683,
+        "fraction_above_deployed_threshold": 0.5
+      },
+      {
+        "record": "ltafdb-17",
+        "role": "anomaly",
+        "n": 159,
+        "mean_score": 0.11023373558518945,
+        "fraction_above_deployed_threshold": 0.44025157232704404
+      },
+      {
+        "record": "ltafdb-18",
+        "role": "anomaly",
+        "n": 159,
+        "mean_score": 0.10491988137295727,
+        "fraction_above_deployed_threshold": 0.4025157232704403
+      },
+      {
+        "record": "ltafdb-20",
+        "role": "anomaly",
+        "n": 161,
+        "mean_score": 0.1215670466675599,
+        "fraction_above_deployed_threshold": 0.6086956521739131
+      },
+      {
+        "record": "ltafdb-200",
+        "role": "anomaly",
+        "n": 85,
+        "mean_score": 0.11769100567593092,
+        "fraction_above_deployed_threshold": 0.5529411764705883
+      },
+      {
+        "record": "ltafdb-201",
+        "role": "anomaly",
+        "n": 154,
+        "mean_score": 0.12522618469253144,
+        "fraction_above_deployed_threshold": 0.6948051948051948
+      },
+      {
+        "record": "ltafdb-202",
+        "role": "anomaly",
+        "n": 84,
+        "mean_score": 0.10920388865989118,
+        "fraction_above_deployed_threshold": 0.5
+      },
+      {
+        "record": "ltafdb-203",
+        "role": "anomaly",
+        "n": 137,
+        "mean_score": 0.14367874369986866,
+        "fraction_above_deployed_threshold": 0.9197080291970803
+      },
+      {
+        "record": "ltafdb-204",
+        "role": "anomaly",
+        "n": 130,
+        "mean_score": 0.10742502038278592,
+        "fraction_above_deployed_threshold": 0.46923076923076923
+      },
+      {
+        "record": "ltafdb-205",
+        "role": "anomaly",
+        "n": 159,
+        "mean_score": 0.12711638457348173,
+        "fraction_above_deployed_threshold": 0.7610062893081762
+      },
+      {
+        "record": "ltafdb-206",
+        "role": "anomaly",
+        "n": 150,
+        "mean_score": 0.11868492248651731,
+        "fraction_above_deployed_threshold": 0.62
+      },
+      {
+        "record": "ltafdb-207",
+        "role": "anomaly",
+        "n": 144,
+        "mean_score": 0.09700773758066253,
+        "fraction_above_deployed_threshold": 0.1111111111111111
+      },
+      {
+        "record": "ltafdb-208",
+        "role": "anomaly",
+        "n": 155,
+        "mean_score": 0.13122722537081066,
+        "fraction_above_deployed_threshold": 0.7870967741935484
+      },
+      {
+        "record": "ltafdb-21",
+        "role": "anomaly",
+        "n": 120,
+        "mean_score": 0.12768054826315725,
+        "fraction_above_deployed_threshold": 0.6916666666666667
+      },
+      {
+        "record": "ltafdb-22",
+        "role": "anomaly",
+        "n": 4,
+        "mean_score": 0.06326484444180461,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "ltafdb-23",
+        "role": "anomaly",
+        "n": 40,
+        "mean_score": 0.1396529497043212,
+        "fraction_above_deployed_threshold": 0.85
+      },
+      {
+        "record": "ltafdb-25",
+        "role": "anomaly",
+        "n": 75,
+        "mean_score": 0.11794134073876461,
+        "fraction_above_deployed_threshold": 0.5466666666666666
+      },
+      {
+        "record": "ltafdb-26",
+        "role": "anomaly",
+        "n": 135,
+        "mean_score": 0.07574829604826229,
+        "fraction_above_deployed_threshold": 0.05185185185185185
+      },
+      {
+        "record": "ltafdb-28",
+        "role": "anomaly",
+        "n": 12,
+        "mean_score": 0.1015978263554944,
+        "fraction_above_deployed_threshold": 0.3333333333333333
+      },
+      {
+        "record": "ltafdb-32",
+        "role": "anomaly",
+        "n": 4,
+        "mean_score": 0.15757054915441426,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "ltafdb-33",
+        "role": "anomaly",
+        "n": 73,
+        "mean_score": 0.09156618700373012,
+        "fraction_above_deployed_threshold": 0.1506849315068493
+      },
+      {
+        "record": "ltafdb-34",
+        "role": "anomaly",
+        "n": 70,
+        "mean_score": 0.10042307021947976,
+        "fraction_above_deployed_threshold": 0.32857142857142857
+      },
+      {
+        "record": "ltafdb-35",
+        "role": "anomaly",
+        "n": 25,
+        "mean_score": 0.17172427725776765,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "ltafdb-38",
+        "role": "anomaly",
+        "n": 3,
+        "mean_score": 0.09508176038516118,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "ltafdb-39",
+        "role": "anomaly",
+        "n": 138,
+        "mean_score": 0.07298896501992413,
+        "fraction_above_deployed_threshold": 0.1956521739130435
+      },
+      {
+        "record": "ltafdb-42",
+        "role": "anomaly",
+        "n": 35,
+        "mean_score": 0.08723991577577456,
+        "fraction_above_deployed_threshold": 0.22857142857142856
+      },
+      {
+        "record": "ltafdb-43",
+        "role": "anomaly",
+        "n": 122,
+        "mean_score": 0.09801380917750008,
+        "fraction_above_deployed_threshold": 0.1557377049180328
+      },
+      {
+        "record": "ltafdb-44",
+        "role": "anomaly",
+        "n": 72,
+        "mean_score": 0.1364386027245268,
+        "fraction_above_deployed_threshold": 0.6805555555555556
+      },
+      {
+        "record": "ltafdb-45",
+        "role": "anomaly",
+        "n": 15,
+        "mean_score": 0.10479702955292651,
+        "fraction_above_deployed_threshold": 0.2
+      },
+      {
+        "record": "ltafdb-48",
+        "role": "anomaly",
+        "n": 139,
+        "mean_score": 0.10520574637608412,
+        "fraction_above_deployed_threshold": 0.39568345323741005
+      },
+      {
+        "record": "ltafdb-49",
+        "role": "anomaly",
+        "n": 148,
+        "mean_score": 0.06794617796626298,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "ltafdb-51",
+        "role": "anomaly",
+        "n": 4,
+        "mean_score": 0.15049106521138417,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "ltafdb-53",
+        "role": "anomaly",
+        "n": 58,
+        "mean_score": 0.1424284425810664,
+        "fraction_above_deployed_threshold": 0.896551724137931
+      },
+      {
+        "record": "ltafdb-54",
+        "role": "anomaly",
+        "n": 160,
+        "mean_score": 0.12475818446922556,
+        "fraction_above_deployed_threshold": 0.7125
+      },
+      {
+        "record": "ltafdb-55",
+        "role": "anomaly",
+        "n": 26,
+        "mean_score": 0.09799560391188694,
+        "fraction_above_deployed_threshold": 0.46153846153846156
+      },
+      {
+        "record": "ltafdb-56",
+        "role": "anomaly",
+        "n": 53,
+        "mean_score": 0.12736792996870222,
+        "fraction_above_deployed_threshold": 0.7547169811320755
+      },
+      {
+        "record": "ltafdb-58",
+        "role": "anomaly",
+        "n": 37,
+        "mean_score": 0.11153746543445506,
+        "fraction_above_deployed_threshold": 0.4594594594594595
+      },
+      {
+        "record": "ltafdb-60",
+        "role": "anomaly",
+        "n": 141,
+        "mean_score": 0.09964561290969584,
+        "fraction_above_deployed_threshold": 0.2198581560283688
+      },
+      {
+        "record": "ltafdb-62",
+        "role": "anomaly",
+        "n": 88,
+        "mean_score": 0.15952054788381853,
+        "fraction_above_deployed_threshold": 0.9545454545454546
+      },
+      {
+        "record": "ltafdb-64",
+        "role": "anomaly",
+        "n": 31,
+        "mean_score": 0.08378346051469958,
+        "fraction_above_deployed_threshold": 0.06451612903225806
+      },
+      {
+        "record": "ltafdb-65",
+        "role": "anomaly",
+        "n": 152,
+        "mean_score": 0.09030967573077049,
+        "fraction_above_deployed_threshold": 0.03289473684210526
+      },
+      {
+        "record": "ltafdb-68",
+        "role": "anomaly",
+        "n": 122,
+        "mean_score": 0.060270214126238994,
+        "fraction_above_deployed_threshold": 0.00819672131147541
+      },
+      {
+        "record": "ltafdb-69",
+        "role": "anomaly",
+        "n": 115,
+        "mean_score": 0.089987648967061,
+        "fraction_above_deployed_threshold": 0.22608695652173913
+      },
+      {
+        "record": "ltafdb-70",
+        "role": "anomaly",
+        "n": 133,
+        "mean_score": 0.11585333195230026,
+        "fraction_above_deployed_threshold": 0.5714285714285714
+      },
+      {
+        "record": "ltafdb-71",
+        "role": "anomaly",
+        "n": 137,
+        "mean_score": 0.11425217777603358,
+        "fraction_above_deployed_threshold": 0.45255474452554745
+      },
+      {
+        "record": "ltafdb-72",
+        "role": "anomaly",
+        "n": 84,
+        "mean_score": 0.10809968471745321,
+        "fraction_above_deployed_threshold": 0.36904761904761907
+      },
+      {
+        "record": "ltafdb-74",
+        "role": "anomaly",
+        "n": 83,
+        "mean_score": 0.13232570872843188,
+        "fraction_above_deployed_threshold": 0.7108433734939759
+      },
+      {
+        "record": "ltafdb-75",
+        "role": "anomaly",
+        "n": 138,
+        "mean_score": 0.10142580845764593,
+        "fraction_above_deployed_threshold": 0.4057971014492754
+      }
+    ],
+    "tflite_max_abs_delta": 2.384185791015625e-07,
+    "groups": {
+      "afdb|af": {
+        "dataset": "afdb",
+        "kind": "af",
+        "n_windows": 1610,
+        "n_subjects": 24,
+        "mean_score": 0.10719604655851811,
+        "sensitivity": 0.4484472049689441,
+        "auroc_vs_heldout_normals": 0.9645500215677366,
+        "subjects_mean_above_threshold": 7,
+        "n_subjects_scored": 24
+      },
+      "afdb|brady": {
+        "dataset": "afdb",
+        "kind": "brady",
+        "n_windows": 7,
+        "n_subjects": 4,
+        "mean_score": 0.11625680744523237,
+        "sensitivity": 0.5714285714285714,
+        "auroc_vs_heldout_normals": 0.7945603379984156,
+        "subjects_mean_above_threshold": 2,
+        "n_subjects_scored": 4
+      },
+      "afdb|normal": {
+        "dataset": "afdb",
+        "kind": "normal",
+        "n_windows": 2180,
+        "n_subjects": 23,
+        "mean_score": 0.029763964973858022,
+        "specificity": 0.9655963302752294,
+        "subjects_mean_above_threshold": 0,
+        "n_subjects_scored": 23
+      },
+      "afdb|tachy": {
+        "dataset": "afdb",
+        "kind": "tachy",
+        "n_windows": 228,
+        "n_subjects": 8,
+        "mean_score": 0.05049499582125398,
+        "sensitivity": 0.017543859649122806,
+        "auroc_vs_heldout_normals": 0.8248196739538309,
+        "subjects_mean_above_threshold": 1,
+        "n_subjects_scored": 8
+      },
+      "chf2db|brady": {
+        "dataset": "chf2db",
+        "kind": "brady",
+        "n_windows": 56,
+        "n_subjects": 11,
+        "mean_score": 0.3426112545092197,
+        "sensitivity": 1.0,
+        "auroc_vs_heldout_normals": 0.9983496171111699,
+        "subjects_mean_above_threshold": 11,
+        "n_subjects_scored": 11
+      },
+      "chf2db|chf": {
+        "dataset": "chf2db",
+        "kind": "chf",
+        "n_windows": 2309,
+        "n_subjects": 29,
+        "mean_score": 0.025977702500731503,
+        "sensitivity": 0.04634040710264184,
+        "auroc_vs_heldout_normals": 0.271660485605116,
+        "subjects_mean_above_threshold": 3,
+        "n_subjects_scored": 29
+      },
+      "chf2db|ectopy": {
+        "dataset": "chf2db",
+        "kind": "ectopy",
+        "n_windows": 610,
+        "n_subjects": 18,
+        "mean_score": 0.08755182498958297,
+        "sensitivity": 0.18360655737704917,
+        "auroc_vs_heldout_normals": 0.8746977364322291,
+        "subjects_mean_above_threshold": 3,
+        "n_subjects_scored": 18
+      },
+      "chf2db|sve": {
+        "dataset": "chf2db",
+        "kind": "sve",
+        "n_windows": 24,
+        "n_subjects": 6,
+        "mean_score": 0.06178544179592677,
+        "sensitivity": 0.0,
+        "auroc_vs_heldout_normals": 0.897511222603644,
+        "subjects_mean_above_threshold": 0,
+        "n_subjects_scored": 6
+      },
+      "chf2db|tachy": {
+        "dataset": "chf2db",
+        "kind": "tachy",
+        "n_windows": 576,
+        "n_subjects": 22,
+        "mean_score": 0.04922081518960894,
+        "sensitivity": 0.020833333333333332,
+        "auroc_vs_heldout_normals": 0.8417241550039609,
+        "subjects_mean_above_threshold": 1,
+        "n_subjects_scored": 22
+      },
+      "ltafdb|af": {
+        "dataset": "ltafdb",
+        "kind": "af",
+        "n_windows": 5802,
+        "n_subjects": 77,
+        "mean_score": 0.10719964900664668,
+        "sensitivity": 0.4195105136159945,
+        "auroc_vs_heldout_normals": 0.9629480451046857,
+        "subjects_mean_above_threshold": 31,
+        "n_subjects_scored": 77
+      },
+      "ltafdb|brady": {
+        "dataset": "ltafdb",
+        "kind": "brady",
+        "n_windows": 251,
+        "n_subjects": 15,
+        "mean_score": 0.044438532278236034,
+        "sensitivity": 0.1952191235059761,
+        "auroc_vs_heldout_normals": 0.40180340165611644,
+        "subjects_mean_above_threshold": 1,
+        "n_subjects_scored": 15
+      },
+      "ltafdb|ectopy": {
+        "dataset": "ltafdb",
+        "kind": "ectopy",
+        "n_windows": 662,
+        "n_subjects": 34,
+        "mean_score": 0.12035134956426281,
+        "sensitivity": 0.49244712990936557,
+        "auroc_vs_heldout_normals": 0.961749010966919,
+        "subjects_mean_above_threshold": 17,
+        "n_subjects_scored": 34
+      },
+      "ltafdb|normal": {
+        "dataset": "ltafdb",
+        "kind": "normal",
+        "n_windows": 3875,
+        "n_subjects": 50,
+        "mean_score": 0.01635846422078358,
+        "specificity": 0.9976774193548387,
+        "subjects_mean_above_threshold": 0,
+        "n_subjects_scored": 50
+      },
+      "ltafdb|sve": {
+        "dataset": "ltafdb",
+        "kind": "sve",
+        "n_windows": 524,
+        "n_subjects": 38,
+        "mean_score": 0.10152375221593442,
+        "sensitivity": 0.33969465648854963,
+        "auroc_vs_heldout_normals": 0.9506281029717978,
+        "subjects_mean_above_threshold": 7,
+        "n_subjects_scored": 38
+      },
+      "ltafdb|tachy": {
+        "dataset": "ltafdb",
+        "kind": "tachy",
+        "n_windows": 86,
+        "n_subjects": 15,
+        "mean_score": 0.04498789348607169,
+        "sensitivity": 0.0,
+        "auroc_vs_heldout_normals": 0.8173033818264441,
+        "subjects_mean_above_threshold": 0,
+        "n_subjects_scored": 15
+      },
+      "mitdb|af": {
+        "dataset": "mitdb",
+        "kind": "af",
+        "n_windows": 258,
+        "n_subjects": 8,
+        "mean_score": 0.11555990584872666,
+        "sensitivity": 0.5736434108527132,
+        "auroc_vs_heldout_normals": 0.9390274357604452,
+        "subjects_mean_above_threshold": 6,
+        "n_subjects_scored": 8
+      },
+      "mitdb|brady": {
+        "dataset": "mitdb",
+        "kind": "brady",
+        "n_windows": 67,
+        "n_subjects": 5,
+        "mean_score": 0.06246950508522563,
+        "sensitivity": 0.08955223880597014,
+        "auroc_vs_heldout_normals": 0.6214425627342559,
+        "subjects_mean_above_threshold": 1,
+        "n_subjects_scored": 5
+      },
+      "mitdb|ectopy": {
+        "dataset": "mitdb",
+        "kind": "ectopy",
+        "n_windows": 593,
+        "n_subjects": 29,
+        "mean_score": 0.10998310361307508,
+        "sensitivity": 0.42833052276559863,
+        "auroc_vs_heldout_normals": 0.9272005810238364,
+        "subjects_mean_above_threshold": 7,
+        "n_subjects_scored": 29
+      },
+      "mitdb|normal": {
+        "dataset": "mitdb",
+        "kind": "normal",
+        "n_windows": 1181,
+        "n_subjects": 34,
+        "mean_score": 0.022646745806646704,
+        "specificity": 0.9966130397967824,
+        "subjects_mean_above_threshold": 1,
+        "n_subjects_scored": 34
+      },
+      "mitdb|other": {
+        "dataset": "mitdb",
+        "kind": "other",
+        "n_windows": 145,
+        "n_subjects": 4,
+        "mean_score": 0.0250453765868858,
+        "sensitivity": 0.0,
+        "auroc_vs_heldout_normals": 0.45364085847226904,
+        "subjects_mean_above_threshold": 0,
+        "n_subjects_scored": 4
+      },
+      "mitdb|sve": {
+        "dataset": "mitdb",
+        "kind": "sve",
+        "n_windows": 100,
+        "n_subjects": 11,
+        "mean_score": 0.1838117317679843,
+        "sensitivity": 0.77,
+        "auroc_vs_heldout_normals": 0.9728571428571429,
+        "subjects_mean_above_threshold": 3,
+        "n_subjects_scored": 11
+      },
+      "mitdb|tachy": {
+        "dataset": "mitdb",
+        "kind": "tachy",
+        "n_windows": 17,
+        "n_subjects": 2,
+        "mean_score": 0.0494042407845804,
+        "sensitivity": 0.0,
+        "auroc_vs_heldout_normals": 0.8868575156495131,
+        "subjects_mean_above_threshold": 0,
+        "n_subjects_scored": 2
+      },
+      "nsr2db|brady": {
+        "dataset": "nsr2db",
+        "kind": "brady",
+        "n_windows": 183,
+        "n_subjects": 27,
+        "mean_score": 0.20331887413237906,
+        "sensitivity": 0.6502732240437158,
+        "auroc_vs_heldout_normals": 0.7100347608514027,
+        "subjects_mean_above_threshold": 22,
+        "n_subjects_scored": 27
+      },
+      "nsr2db|ectopy": {
+        "dataset": "nsr2db",
+        "kind": "ectopy",
+        "n_windows": 43,
+        "n_subjects": 5,
+        "mean_score": 0.09371128899766598,
+        "sensitivity": 0.23255813953488372,
+        "auroc_vs_heldout_normals": 0.9410774927690201,
+        "subjects_mean_above_threshold": 0,
+        "n_subjects_scored": 5
+      },
+      "nsr2db|normal": {
+        "dataset": "nsr2db",
+        "kind": "normal",
+        "n_windows": 7372,
+        "n_subjects": 54,
+        "mean_score": 0.028032988596084107,
+        "specificity": 0.9587628865979382,
+        "subjects_mean_above_threshold": 0,
+        "n_subjects_scored": 54
+      },
+      "nsr2db|sve": {
+        "dataset": "nsr2db",
+        "kind": "sve",
+        "n_windows": 69,
+        "n_subjects": 5,
+        "mean_score": 0.08511562392517505,
+        "sensitivity": 0.17391304347826086,
+        "auroc_vs_heldout_normals": 0.9450714304849159,
+        "subjects_mean_above_threshold": 0,
+        "n_subjects_scored": 5
+      },
+      "nsr2db|tachy": {
+        "dataset": "nsr2db",
+        "kind": "tachy",
+        "n_windows": 609,
+        "n_subjects": 50,
+        "mean_score": 0.04794704939868191,
+        "sensitivity": 0.011494252873563218,
+        "auroc_vs_heldout_normals": 0.8429611630489406,
+        "subjects_mean_above_threshold": 0,
+        "n_subjects_scored": 50
+      },
+      "nsrdb|brady": {
+        "dataset": "nsrdb",
+        "kind": "brady",
+        "n_windows": 75,
+        "n_subjects": 4,
+        "mean_score": 0.05188134140991606,
+        "sensitivity": 0.08,
+        "auroc_vs_heldout_normals": 0.6291030719126837,
+        "subjects_mean_above_threshold": 1,
+        "n_subjects_scored": 4
+      },
+      "nsrdb|normal": {
+        "dataset": "nsrdb",
+        "kind": "normal",
+        "n_windows": 2682,
+        "n_subjects": 18,
+        "mean_score": 0.03202994592575209,
+        "specificity": 0.9854586129753915,
+        "subjects_mean_above_threshold": 0,
+        "n_subjects_scored": 18
+      },
+      "nsrdb|tachy": {
+        "dataset": "nsrdb",
+        "kind": "tachy",
+        "n_windows": 132,
+        "n_subjects": 14,
+        "mean_score": 0.04682754272885918,
+        "sensitivity": 0.007575757575757576,
+        "auroc_vs_heldout_normals": 0.837856382680782,
+        "subjects_mean_above_threshold": 0,
+        "n_subjects_scored": 14
+      }
+    },
+    "window_dependence": "Windows do not overlap inside a recording (stride is at least the window). Subject-level means are reported alongside window scores."
   },
   "limitations": [
     "BLE devices often report a smoothed BPM once per second, while training BPM is instantaneous heart rate held at 1 Hz.",
-    "Overlapping windows from the same recording are not independent samples.",
-    "The model is a wellness screen, not a detector of a named arrhythmia."
+    "Windows inside one recording do not overlap, but they are still repeated measures from the same person.",
+    "The model is a wellness screen, not a detector of a named arrhythmia.",
+    "CHF sinus windows can look like healthy sinus; low sensitivity there is reported as-is."
   ]
 }

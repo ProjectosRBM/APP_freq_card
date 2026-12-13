@@ -1,0 +1,336 @@
+{
+  "data_source": "physionet_mitdb",
+  "data_note": "RR and 1 Hz BPM windows from MIT-BIH Arrhythmia Database annotations. Normal windows are N/L/R only. Anomaly windows contain other beat labels. Failed records: 0.",
+  "failures": [],
+  "rr_window_counts": {
+    "train": 1406,
+    "val": 342,
+    "test_normal": 499,
+    "test_anomaly": 2368
+  },
+  "bpm_window_counts": {
+    "train": 924,
+    "val": 259,
+    "test_normal": 286,
+    "test_anomaly": 1093
+  },
+  "rhythm_rr": {
+    "model": "rhythm_rr",
+    "data_source": "physionet_mitdb",
+    "params": 1088,
+    "epochs_ran": 40,
+    "n_train": 1406,
+    "n_val": 342,
+    "n_test_normal": 499,
+    "n_test_anomaly": 2368,
+    "scaler": {
+      "min": 0.650000000000091,
+      "max": 1.2194444444444343
+    },
+    "threshold_deployed_mean_plus_2std": 0.1440964014257527,
+    "threshold_mean_plus_1std": 0.10040835391661854,
+    "val_mae_mean": 0.05672030640748439,
+    "val_mae_std": 0.043688047509134145,
+    "auroc": 0.923027643124086,
+    "operating_points": {
+      "mean_plus_1std": {
+        "tp": 1416,
+        "tn": 492,
+        "fp": 7,
+        "fn": 952,
+        "sensitivity": 0.597972972972973,
+        "specificity": 0.9859719438877755,
+        "precision": 0.9950808151791989,
+        "threshold": 0.10040835391661854
+      },
+      "mean_plus_2std": {
+        "tp": 1006,
+        "tn": 497,
+        "fp": 2,
+        "fn": 1362,
+        "sensitivity": 0.4248310810810811,
+        "specificity": 0.9959919839679359,
+        "precision": 0.998015873015873,
+        "threshold": 0.1440964014257527
+      }
+    },
+    "records": [
+      {
+        "record": "mitdb-220",
+        "role": "normal",
+        "n": 100,
+        "mean_score": 0.029426111867321348,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "mitdb-230",
+        "role": "normal",
+        "n": 184,
+        "mean_score": 0.057515247126124526,
+        "fraction_above_deployed_threshold": 0.010869565217391304
+      },
+      {
+        "record": "mitdb-234",
+        "role": "normal",
+        "n": 215,
+        "mean_score": 0.02445042823640489,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "mitdb-106",
+        "role": "anomaly",
+        "n": 105,
+        "mean_score": 0.35556139601361586,
+        "fraction_above_deployed_threshold": 0.9333333333333333
+      },
+      {
+        "record": "mitdb-119",
+        "role": "anomaly",
+        "n": 157,
+        "mean_score": 0.27618586126401345,
+        "fraction_above_deployed_threshold": 0.8789808917197452
+      },
+      {
+        "record": "mitdb-200",
+        "role": "anomaly",
+        "n": 206,
+        "mean_score": 0.14808596126933832,
+        "fraction_above_deployed_threshold": 0.5631067961165048
+      },
+      {
+        "record": "mitdb-203",
+        "role": "anomaly",
+        "n": 234,
+        "mean_score": 0.12822755872510483,
+        "fraction_above_deployed_threshold": 0.34615384615384615
+      },
+      {
+        "record": "mitdb-208",
+        "role": "anomaly",
+        "n": 242,
+        "mean_score": 0.09335465613656609,
+        "fraction_above_deployed_threshold": 0.17355371900826447
+      },
+      {
+        "record": "mitdb-210",
+        "role": "anomaly",
+        "n": 178,
+        "mean_score": 0.10186229037217938,
+        "fraction_above_deployed_threshold": 0.06741573033707865
+      },
+      {
+        "record": "mitdb-213",
+        "role": "anomaly",
+        "n": 197,
+        "mean_score": 0.03382035178548004,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "mitdb-214",
+        "role": "anomaly",
+        "n": 176,
+        "mean_score": 0.16039122054147387,
+        "fraction_above_deployed_threshold": 0.6363636363636364
+      },
+      {
+        "record": "mitdb-219",
+        "role": "anomaly",
+        "n": 89,
+        "mean_score": 0.18917800323806777,
+        "fraction_above_deployed_threshold": 0.8089887640449438
+      },
+      {
+        "record": "mitdb-221",
+        "role": "anomaly",
+        "n": 195,
+        "mean_score": 0.2009797449192614,
+        "fraction_above_deployed_threshold": 0.8923076923076924
+      },
+      {
+        "record": "mitdb-223",
+        "role": "anomaly",
+        "n": 171,
+        "mean_score": 0.0842256958646522,
+        "fraction_above_deployed_threshold": 0.2046783625730994
+      },
+      {
+        "record": "mitdb-228",
+        "role": "anomaly",
+        "n": 163,
+        "mean_score": 0.22066286788649714,
+        "fraction_above_deployed_threshold": 0.7730061349693251
+      },
+      {
+        "record": "mitdb-233",
+        "role": "anomaly",
+        "n": 255,
+        "mean_score": 0.07535071254041818,
+        "fraction_above_deployed_threshold": 0.0
+      }
+    ],
+    "tflite_max_abs_delta": 1.043081283569336e-07,
+    "window_dependence": "Windows overlap inside a record, so window-level sensitivity is not a count of independent patients. Per-record fractions are included."
+  },
+  "rhythm_bpm": {
+    "model": "rhythm_bpm",
+    "data_source": "physionet_mitdb",
+    "params": 1286,
+    "epochs_ran": 40,
+    "n_train": 924,
+    "n_val": 259,
+    "n_test_normal": 286,
+    "n_test_anomaly": 1093,
+    "scaler": {
+      "min": 48.97959183673378,
+      "max": 91.13924050633331
+    },
+    "threshold_deployed_mean_plus_2std": 0.09294139204524547,
+    "threshold_mean_plus_1std": 0.0683905714368097,
+    "val_mae_mean": 0.04383975082837392,
+    "val_mae_std": 0.024550820608435775,
+    "auroc": 0.9820664239694432,
+    "operating_points": {
+      "mean_plus_1std": {
+        "tp": 1091,
+        "tn": 142,
+        "fp": 144,
+        "fn": 2,
+        "sensitivity": 0.9981701738334858,
+        "specificity": 0.4965034965034965,
+        "precision": 0.8834008097165992,
+        "threshold": 0.0683905714368097
+      },
+      "mean_plus_2std": {
+        "tp": 992,
+        "tn": 268,
+        "fp": 18,
+        "fn": 101,
+        "sensitivity": 0.9075937785910339,
+        "specificity": 0.9370629370629371,
+        "precision": 0.9821782178217822,
+        "threshold": 0.09294139204524547
+      }
+    },
+    "records": [
+      {
+        "record": "mitdb-220",
+        "role": "normal",
+        "n": 60,
+        "mean_score": 0.029928647012019485,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "mitdb-230",
+        "role": "normal",
+        "n": 117,
+        "mean_score": 0.07598644911261719,
+        "fraction_above_deployed_threshold": 0.15384615384615385
+      },
+      {
+        "record": "mitdb-234",
+        "role": "normal",
+        "n": 109,
+        "mean_score": 0.07640014706929063,
+        "fraction_above_deployed_threshold": 0.0
+      },
+      {
+        "record": "mitdb-106",
+        "role": "anomaly",
+        "n": 64,
+        "mean_score": 0.3353687629323809,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "mitdb-119",
+        "role": "anomaly",
+        "n": 107,
+        "mean_score": 0.256797162300333,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "mitdb-200",
+        "role": "anomaly",
+        "n": 112,
+        "mean_score": 0.22048858996261683,
+        "fraction_above_deployed_threshold": 0.9732142857142857
+      },
+      {
+        "record": "mitdb-203",
+        "role": "anomaly",
+        "n": 87,
+        "mean_score": 0.22601095234158008,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "mitdb-208",
+        "role": "anomaly",
+        "n": 119,
+        "mean_score": 0.17272495964080337,
+        "fraction_above_deployed_threshold": 0.9243697478991597
+      },
+      {
+        "record": "mitdb-210",
+        "role": "anomaly",
+        "n": 41,
+        "mean_score": 0.1658853324324719,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "mitdb-213",
+        "role": "anomaly",
+        "n": 78,
+        "mean_score": 0.09063584855977803,
+        "fraction_above_deployed_threshold": 0.08974358974358974
+      },
+      {
+        "record": "mitdb-214",
+        "role": "anomaly",
+        "n": 90,
+        "mean_score": 0.20917277271746101,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "mitdb-219",
+        "role": "anomaly",
+        "n": 8,
+        "mean_score": 0.23203932874445193,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "mitdb-221",
+        "role": "anomaly",
+        "n": 103,
+        "mean_score": 0.28158804410801924,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "mitdb-223",
+        "role": "anomaly",
+        "n": 69,
+        "mean_score": 0.14989828920510992,
+        "fraction_above_deployed_threshold": 0.7391304347826086
+      },
+      {
+        "record": "mitdb-228",
+        "role": "anomaly",
+        "n": 96,
+        "mean_score": 0.23599466425591728,
+        "fraction_above_deployed_threshold": 1.0
+      },
+      {
+        "record": "mitdb-233",
+        "role": "anomaly",
+        "n": 119,
+        "mean_score": 0.14507575459180014,
+        "fraction_above_deployed_threshold": 1.0
+      }
+    ],
+    "tflite_max_abs_delta": 2.384185791015625e-07,
+    "window_dependence": "Windows overlap inside a record, so window-level sensitivity is not a count of independent patients. Per-record fractions are included."
+  },
+  "limitations": [
+    "BLE devices often report a smoothed BPM once per second, while training BPM is instantaneous heart rate held at 1 Hz.",
+    "Overlapping windows from the same recording are not independent samples.",
+    "The model is a wellness screen, not a detector of a named arrhythmia."
+  ]
+}
