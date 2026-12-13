@@ -1,0 +1,64 @@
+{
+  "model": "ecg_autoencoder",
+  "params": 10484,
+  "epochs_ran": 80,
+  "final_val_loss": 0.05589224398136139,
+  "n_fit_normals": 234,
+  "n_val_normals": 58,
+  "threshold": 0.08611729901013193,
+  "val_mae_mean": 0.05589224720787055,
+  "val_mae_std": 0.03022505180226137,
+  "notebook_style_threshold_on_test_normals_not_used": 0.08630127052657358,
+  "test_auroc_normal_vs_rest": 0.9828708038479212,
+  "per_class": [
+    {
+      "label": 1,
+      "name": "normal",
+      "n": 2627,
+      "mae_mean": 0.05603722222813519,
+      "mae_std": 0.03026404829843838,
+      "specificity_percent": 89.95051389417587
+    },
+    {
+      "label": 2,
+      "name": "r_on_t_pvc",
+      "n": 1590,
+      "mae_mean": 0.15700131929011188,
+      "mae_std": 0.02674294157341054,
+      "sensitivity_percent": 99.937106918239
+    },
+    {
+      "label": 3,
+      "name": "pvc",
+      "n": 86,
+      "mae_mean": 0.16139634792783872,
+      "mae_std": 0.05330225741842273,
+      "sensitivity_percent": 95.34883720930233
+    },
+    {
+      "label": 4,
+      "name": "supraventricular",
+      "n": 175,
+      "mae_mean": 0.16137287854531887,
+      "mae_std": 0.05655767615527819,
+      "sensitivity_percent": 100.0
+    },
+    {
+      "label": 5,
+      "name": "unclassified",
+      "n": 22,
+      "mae_mean": 0.1967269717416479,
+      "mae_std": 0.10052439878204092,
+      "sensitivity_percent": 90.9090909090909
+    }
+  ],
+  "class5_sensitivity_percent": 90.9090909090909,
+  "class5_sensitivity_if_notebook_bug_percent": 95.34883720930233,
+  "tflite_max_abs_delta": 3.129243850708008e-07,
+  "audit_ref": "ml/reports/ecg5000_audit.json",
+  "limitations": [
+    "ECG5000 beats come from a single CHF recording (BIDMC chf07) and have no timing, so this model cannot estimate BPM.",
+    "The official training split has only a few hundred normal beats; the network can overfit that slice.",
+    "A score above the threshold is a wellness flag, not a diagnosis."
+  ]
+}
