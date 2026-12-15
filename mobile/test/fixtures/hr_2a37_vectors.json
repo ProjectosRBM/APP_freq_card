@@ -1,0 +1,122 @@
+{
+  "spec": "Bluetooth SIG Heart Rate Service, Heart Rate Measurement 0x2A37",
+  "cases": [
+    {
+      "name": "uint8_simple",
+      "bytes": [0, 72],
+      "ok": true,
+      "bpm": 72,
+      "hr_format": "uint8",
+      "sensor_contact": "not_supported",
+      "energy_expended_kj": null,
+      "rr_seconds": []
+    },
+    {
+      "name": "uint16_hr_300",
+      "bytes": [1, 44, 1],
+      "ok": true,
+      "bpm": 300,
+      "hr_format": "uint16",
+      "sensor_contact": "not_supported",
+      "energy_expended_kj": null,
+      "rr_seconds": []
+    },
+    {
+      "name": "rr_one_second_and_half",
+      "bytes": [16, 70, 0, 4, 0, 2],
+      "ok": true,
+      "bpm": 70,
+      "hr_format": "uint8",
+      "sensor_contact": "not_supported",
+      "energy_expended_kj": null,
+      "rr_seconds": [1.0, 0.5]
+    },
+    {
+      "name": "energy_expended",
+      "bytes": [8, 80, 232, 3],
+      "ok": true,
+      "bpm": 80,
+      "hr_format": "uint8",
+      "sensor_contact": "not_supported",
+      "energy_expended_kj": 1000,
+      "rr_seconds": []
+    },
+    {
+      "name": "contact_detected",
+      "bytes": [6, 65],
+      "ok": true,
+      "bpm": 65,
+      "hr_format": "uint8",
+      "sensor_contact": "detected",
+      "energy_expended_kj": null,
+      "rr_seconds": []
+    },
+    {
+      "name": "contact_not_detected",
+      "bytes": [4, 65],
+      "ok": true,
+      "bpm": 65,
+      "hr_format": "uint8",
+      "sensor_contact": "not_detected",
+      "energy_expended_kj": null,
+      "rr_seconds": []
+    },
+    {
+      "name": "all_fields",
+      "bytes": [31, 0, 1, 2, 0, 0, 4],
+      "ok": true,
+      "bpm": 256,
+      "hr_format": "uint16",
+      "sensor_contact": "detected",
+      "energy_expended_kj": 2,
+      "rr_seconds": [1.0]
+    },
+    {
+      "name": "bit1_ignored_when_contact_unsupported",
+      "bytes": [2, 50],
+      "ok": true,
+      "bpm": 50,
+      "hr_format": "uint8",
+      "sensor_contact": "not_supported",
+      "energy_expended_kj": null,
+      "rr_seconds": []
+    },
+    {
+      "name": "uint8_max",
+      "bytes": [0, 255],
+      "ok": true,
+      "bpm": 255,
+      "hr_format": "uint8",
+      "sensor_contact": "not_supported",
+      "energy_expended_kj": null,
+      "rr_seconds": []
+    },
+    {
+      "name": "three_rr",
+      "bytes": [16, 55, 32, 3, 132, 3, 188, 2],
+      "ok": true,
+      "bpm": 55,
+      "hr_format": "uint8",
+      "sensor_contact": "not_supported",
+      "energy_expended_kj": null,
+      "rr_seconds": [0.78125, 0.87890625, 0.68359375]
+    },
+    {
+      "name": "reserved_bits_ignored",
+      "bytes": [224, 60],
+      "ok": true,
+      "bpm": 60,
+      "hr_format": "uint8",
+      "sensor_contact": "not_supported",
+      "energy_expended_kj": null,
+      "rr_seconds": []
+    },
+    {"name": "empty", "bytes": [], "ok": false, "error": "empty"},
+    {"name": "missing_hr", "bytes": [0], "ok": false, "error": "truncated_hr"},
+    {"name": "truncated_uint16", "bytes": [1, 16], "ok": false, "error": "truncated_hr"},
+    {"name": "truncated_energy", "bytes": [8, 60, 1], "ok": false, "error": "truncated_energy"},
+    {"name": "odd_rr", "bytes": [16, 60, 0], "ok": false, "error": "truncated_rr"},
+    {"name": "rr_flag_without_data", "bytes": [16, 60], "ok": false, "error": "missing_rr"},
+    {"name": "trailing_byte", "bytes": [0, 60, 255], "ok": false, "error": "trailing_bytes"}
+  ]
+}

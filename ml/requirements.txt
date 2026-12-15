@@ -1,0 +1,5 @@
+numpy>=1.26,<3
+scikit-learn>=1.4,<2
+tensorflow>=2.16,<2.21
+wfdb>=4.1
+pytest>=8.0

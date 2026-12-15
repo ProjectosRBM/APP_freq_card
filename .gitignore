@@ -205,3 +205,10 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# PhysioNet downloads and local ML caches
+ml/data/
+wfdb_cache/
+
+# Flutter/Android build noise if generated outside mobile/.gitignore
+mobile/android/local.properties

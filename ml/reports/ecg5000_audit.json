@@ -1,0 +1,69 @@
+{
+  "csv_train": {
+    "rows": 7600,
+    "unique": 4737,
+    "extra_copies": 2863,
+    "classes": {
+      "normal": 4427,
+      "r_on_t_pvc": 2683,
+      "pvc": 149,
+      "supraventricular": 306,
+      "unclassified": 35
+    },
+    "path": "/workspace/data/ECG5000_train.csv"
+  },
+  "csv_test": {
+    "rows": 1900,
+    "unique": 1738,
+    "extra_copies": 162,
+    "classes": {
+      "normal": 1119,
+      "r_on_t_pvc": 674,
+      "pvc": 33,
+      "supraventricular": 63,
+      "unclassified": 11
+    },
+    "path": "/workspace/data/ECG5000_test.csv"
+  },
+  "csv_train_test_overlap_unique_rows": 1475,
+  "csv_union_unique": 5000,
+  "ucr_train": {
+    "rows": 500,
+    "unique": 500,
+    "extra_copies": 0,
+    "classes": {
+      "normal": 292,
+      "r_on_t_pvc": 177,
+      "pvc": 10,
+      "supraventricular": 19,
+      "unclassified": 2
+    },
+    "path": "/workspace/ECG5000/ECG5000_TRAIN.txt"
+  },
+  "ucr_test": {
+    "rows": 4500,
+    "unique": 4500,
+    "extra_copies": 0,
+    "classes": {
+      "normal": 2627,
+      "r_on_t_pvc": 1590,
+      "pvc": 86,
+      "supraventricular": 175,
+      "unclassified": 22
+    },
+    "path": "/workspace/ECG5000/ECG5000_TEST.txt"
+  },
+  "ucr_train_test_overlap_unique_rows": 0,
+  "ucr_union_unique": 5000,
+  "csv_vs_ucr_alignment": {
+    "csv_unique": 5000,
+    "ucr_unique": 5000,
+    "median_l2": 0.00014181026052279954,
+    "p99_l2": 0.00019698373078600763,
+    "max_l2": 0.0002695915381674601,
+    "fraction_l2_below_1e-3": 1.0,
+    "fraction_same_label_among_close": 1.0
+  },
+  "training_split": "official_ucr",
+  "note": "The CSV split duplicates beats and shares unique rows between train and test. The published ECG model is trained on the official UCR split (ECG5000_TRAIN.txt / ECG5000_TEST.txt), which does not overlap."
+}
